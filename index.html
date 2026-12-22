@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#111e2a" name="theme-color"/>
+<meta content="A Giga Dev cria sites profissionais, sistemas de agendamento e soluções digitais personalizadas para o seu negócio crescer." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="Giga Dev | Sites e sistemas que facilitam o seu negócio" property="og:title"/>
+<meta content="Sites profissionais, agendamentos online e soluções digitais sob medida." property="og:description"/>
+<title>Giga Dev | Sites e sistemas sob medida</title><link as="image" fetchpriority="high" href="assets/hero-poster.webp" rel="preload"/>
+<link href="assets/favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ----- INICIO - CONFIGURACOES GERAIS ----- */
+:root {
+  --bg: #101c29;
+  --bg-deep: #0b151f;
+  --bg-raised: #162635;
+  --bg-card: #182936;
+  --text: #f4f8f8;
+  --muted: #a5b5bf;
+  --line: rgba(198,226,227,.12);
+  --accent: #3be0c8;
+  --accent-light: #a5fff1;
+  --accent-dark: #0b806d;
+  --light: #eef6f3;
+  --light-text: #132830;
+  --radius: 22px;
+  --display: 'Space Grotesk', 'Arial', sans-serif;
+  --body: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+body { margin: 0; font-family: var(--body); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body.menu-open { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+img, svg { max-width: 100%; }
+::selection { color: #0c2327; background: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.container { width: min(1180px, calc(100% - 72px)); margin-inline: auto; position: relative; }
+.section { position: relative; padding: 118px 0; }
+.skip-link { position: fixed; left: 16px; top: -80px; z-index: 1000; padding: 12px 18px; color: #07251f; background: var(--accent); border-radius: 8px; }
+.skip-link:focus { top: 14px; }
+.ambient { position: absolute; pointer-events: none; filter: blur(100px); z-index: 0; border-radius: 50%; opacity: .38; }
+.ambient-one { width: 400px; height: 400px; background: #174b52; right: -300px; top: 170px; }
+.ambient-two { width: 400px; height: 280px; background: #182d52; left: -320px; top: 720px; }
+/* ----- FIM - CONFIGURACOES GERAIS ----- */
+
+/* ----- INICIO - CABECALHO ----- */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 100; height: 92px; display: flex; align-items: center; transition: background .25s, border-color .25s, height .25s, box-shadow .25s; border-bottom: 1px solid transparent; }
+.site-header.is-scrolled { height: 76px; background: rgba(12,24,35,.94); border-color: var(--line); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgba(0,0,0,.1); }
+.header-inner, .brand, .main-nav, .footer-bottom { display: flex; align-items: center; }
+.header-inner { justify-content: space-between; gap: 40px; }
+.brand { gap: 9px; flex-shrink: 0; }
+.brand-mark { color: #f1fcfc; flex-shrink: 0; width: 41px; height: 41px; }
+.brand-wordmark { display: flex; flex-direction: column; font: 700 20px/.79 var(--display); letter-spacing: -.9px; color: white; }
+.brand-period { color: var(--accent); }
+.main-nav { gap: clamp(16px, 2.4vw, 36px); margin-left: auto; }
+.main-nav a, .footer-nav a { color: #bfccd2; font-size: 13px; font-weight: 600; transition: color .2s; }
+.main-nav a:hover, .footer-nav a:hover { color: var(--accent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 22px; border: 1px solid transparent; border-radius: 11px; font: 700 13px var(--display); letter-spacing: -.12px; text-align: center; transition: transform .2s, box-shadow .2s, color .2s, background .2s, border-color .2s; white-space: nowrap; }
+.btn:hover { transform: translateY(-3px); }
+.btn-primary { background: var(--accent); color: #0a282d; box-shadow: 0 9px 32px rgba(59,224,200,.16); }
+.btn-primary:hover { background: #70f4e1; box-shadow: 0 14px 32px rgba(59,224,200,.23); }
+.btn-outline { background: rgba(255,255,255,.025); color: #ecf4f4; border-color: rgba(211,235,232,.24); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); background: rgba(59,224,200,.05); }
+.btn-small { min-height: 43px; padding: 0 18px; }
+.btn-large { min-height: 57px; padding: 0 24px; }
+.menu-toggle { display: none; background: none; border: none; width: 42px; height: 42px; padding: 7px; flex-direction: column; justify-content: center; gap: 6px; }
+.menu-toggle span { display: block; width: 100%; height: 2px; background: white; border-radius: 10px; transition: transform .25s, opacity .25s; }
+/* ----- FIM - CABECALHO ----- */
+
+/* ----- INICIO - HERO ----- */
+.hero { min-height: 780px; padding-top: 172px; padding-bottom: 35px; overflow: hidden; }
+.hero::after { content:''; position: absolute; inset: auto -10% 0; height: 1px; background: linear-gradient(90deg, transparent, #43616a, transparent); }
+.hero-grid { display: grid; grid-template-columns: 1fr .97fr; align-items: center; gap: 50px; }
+.hero-copy { padding-bottom: 36px; z-index: 2; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(58,233,206,.24); padding: 10px 14px; border-radius: 999px; font: 600 11px var(--display); color: var(--accent-light); background: rgba(50,222,194,.045); letter-spacing: .13px; }
+.eyebrow-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 4px rgba(59,224,200,.1); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--display); }
+.hero h1 { font-size: clamp(46px, 4.7vw, 71px); letter-spacing: -3.7px; line-height: 1.065; margin: 28px 0 24px; font-weight: 700; max-width: 650px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-description { max-width: 492px; font-size: 16px; line-height: 1.85; color: #b7c8cf; margin-bottom: 30px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-proof { display: flex; align-items: center; gap: 12px; margin-top: 41px; }
+.proof-icon { display: grid; place-items: center; height: 36px; width: 36px; border-radius: 9px; background: rgba(59,224,200,.12); color: var(--accent); font-size: 22px; }
+.hero-proof p { display: flex; flex-direction: column; margin: 0; gap: 3px; font-size: 12px; }
+.hero-proof strong { font-family: var(--display); font-size: 12px; }
+.hero-proof span { color: #8fa7b0; }
+.hero-visual { position: relative; width: 100%; height: 490px; display: flex; align-items: center; }
+.visual-glow { background: radial-gradient(circle, rgba(55,220,193,.18), rgba(58,130,158,.06) 44%, transparent 69%); position: absolute; inset: -90px -80px -70px; pointer-events: none; }
+.orbit { position: absolute; width: 520px; height: 520px; left: -15px; top: -18px; border: 1px solid rgba(100,255,226,.08); border-radius: 50%; pointer-events: none; }
+.orbit-b { transform: scale(1.14); border-style: dashed; opacity: .5; }
+.interface-window { width: 100%; min-height: 359px; position: relative; z-index: 2; overflow: hidden; border: 1px solid #3e5a62; border-radius: 17px; background: #122432; box-shadow: 0 35px 100px rgba(0,8,18,.55), 0 4px 2px rgba(255,255,255,.08) inset; transform: perspective(1200px) rotateY(-6deg) rotateX(3deg); transform-origin: center; }
+.window-top { height: 41px; background: #192c3a; border-bottom: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 18px; padding: 0 14px; }
+.window-dots { display: flex; gap: 5px; }
+.window-dots i { width: 7px; height: 7px; border-radius: 100%; background: #526772; }
+.window-dots i:first-child { background: #e48c84; }
+.window-dots i:nth-child(2) { background: #e4bf83; }
+.window-dots i:nth-child(3) { background: #72c6a4; }
+.window-url { background: rgba(0,0,0,.15); border-radius: 5px; font-size: 9px; color: #8ca5b0; flex: 1; max-width: 250px; padding: 7px; text-align: center; margin: auto; }
+.lock-icon { color: var(--accent); margin-right: 3px; }
+.window-more { font-size: 10px; color: #718995; }
+.window-body { display: flex; height: 318px; }
+.mock-sidebar { display: flex; flex-direction: column; align-items: center; width: 62px; flex-shrink: 0; background: #10202b; border-right: 1px solid rgba(255,255,255,.06); padding: 18px 9px; gap: 10px; }
+.mock-sidebar-logo { font: 700 20px var(--display); margin-bottom: 15px; }
+.mock-sidebar-logo span { color: var(--accent); }
+.sidebar-line { width: 36px; height: 34px; display: grid; place-items: center; color: #6c8290; border-radius: 6px; }
+.sidebar-line.selected { background: rgba(59,224,200,.1); color: var(--accent); }
+.tiny-icon { font: 19px var(--display); }
+.mock-main { padding: 23px 22px; flex: 1; min-width: 0; }
+.mock-heading, .mock-list-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mock-heading small { color: var(--accent); font: 700 8px var(--display); letter-spacing: 1.6px; }
+.mock-heading h2 { font-size: 17px; margin: 5px 0 0; letter-spacing: -.7px; }
+.mock-date { background: #203743; padding: 9px 10px; color: #b4cdd1; border-radius: 6px; font-size: 9px; }
+.mock-date span { margin-left: 8px; }
+.mock-stat-row { display: flex; gap: 10px; margin: 17px 0 20px; }
+.mock-stat { flex: 1; display: flex; flex-direction: column; gap: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 13px 15px; background: #1b303c; }
+.mock-stat span { font-size: 9px; color: #a2b6c0; }
+.mock-stat strong { font: 700 20px var(--display); }
+.mock-stat small { font-size: 7px; color: #718e98; }
+.mock-stat-accent { background: #103c3d; border-color: #26706a; }
+.mock-stat-accent strong { color: var(--accent); font-size: 19px; }
+.mock-list-header { font-size: 10px; margin-bottom: 9px; }
+.mock-list-header span { color: var(--accent); font-size: 8px; }
+.mock-appointment { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.055); }
+.mock-time { color: #a8bac3; font-size: 9px; width: 32px; }
+.avatar { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 7px; font: 700 7px var(--display); color: #eef5f5; }
+.avatar-one { background: #546b86; }.avatar-two { background: #786b90; }.avatar-three { background: #557f75; }
+.mock-appointment div { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.mock-appointment b { font-size: 9px; }.mock-appointment small { font-size: 7px; color: #7e9aa6; }
+.appointment-status { font: 500 7px var(--display); padding: 5px 6px; background: rgba(59,224,200,.09); color: #64d8c4; border-radius: 4px; white-space: nowrap; }
+.appointment-status.pending { background: rgba(226,177,87,.09); color: #e2b157; }
+.floating-card { position: absolute; display: flex; gap: 11px; align-items: center; z-index: 3; background: #f2faf7; color: #172f35; padding: 13px 15px; border-radius: 11px; box-shadow: 0 20px 50px rgba(0,0,0,.25); animation: gentlefloat 5s ease-in-out infinite; }
+.floating-card div { display: flex; flex-direction: column; gap: 2px; }
+.floating-card strong { font: 700 11px var(--display); }
+.floating-card small { color: #657a7b; font-size: 9px; }
+.floating-card-top { top: 15px; right: -20px; }
+.floating-card-bottom { bottom: 27px; left: -48px; animation-delay: -2s; }
+.floating-icon { background: #d7f9e9; color: #17a47f; display: grid; place-items: center; height: 30px; width: 30px; border-radius: 8px; font-size: 17px; }
+.floating-spark { color: #138c7c; background: #d9f6ed; display: grid; place-items: center; height: 30px; width: 30px; border-radius: 8px; font-size: 19px; }
+.mock-caption { position: absolute; bottom: 0; right: 8px; font-size: 9px; color: #6f8994; }
+.hero-bottom { display: flex; align-items: center; gap: 15px; padding-top: 55px; font: 600 11px var(--display); color: #7d97a1; letter-spacing: .3px; }
+.mini-cross { color: var(--accent); font-size: 18px; }.hero-bottom-line { flex: 1; height: 1px; background: var(--line); }.hero-bottom span:last-child { letter-spacing: 1.5px; font-size: 9px; }
+@keyframes gentlefloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+/* ----- FIM - HERO ----- */
+
+/* ----- INICIO - SECOES GENERICAS ----- */
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 50px; margin-bottom: 43px; }
+.section-kicker { font: 700 10px var(--display); color: var(--accent); letter-spacing: 2.2px; display: inline-block; margin-bottom: 18px; }
+.section-head h2, .benefits-grid h2, .faq-grid h2, .contact-copy h2 { font-size: clamp(36px, 4.2vw, 55px); line-height: 1.12; letter-spacing: -2.7px; margin: 0; max-width: 650px; }
+.section-head h2 span, .benefits-grid h2 span, .faq-grid h2 span { color: var(--accent); }
+.section-head > p { color: #9db3bd; max-width: 315px; font-size: 14px; line-height: 1.85; margin: 0 0 6px; }
+/* ----- FIM - SECOES GENERICAS ----- */
+
+/* ----- INICIO - SERVICOS ----- */
+.services-section { background: #12202e; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+.service-card { display: flex; flex-direction: column; min-width: 0; padding: 25px; background: #192a38; border: 1px solid #2b4350; border-radius: 17px; transition: transform .24s, border-color .24s, box-shadow .24s; }
+.service-card:hover { transform: translateY(-8px); border-color: rgba(59,224,200,.6); box-shadow: 0 20px 50px rgba(0,0,0,.12); }
+.service-card.featured { background: linear-gradient(160deg, #1d3a40 0%, #172d3a 100%); border-color: #3b817b; }
+.service-card-top { display: flex; align-items: center; justify-content: space-between; }
+.service-index { font: 600 12px var(--display); color: #80a0a8; }
+.service-icon { width: 42px; height: 42px; display: grid; place-items: center; background: #26404d; color: var(--accent); border: 1px solid rgba(255,255,255,.08); border-radius: 9px; }
+.service-icon svg { width: 21px; height: 21px; }
+.service-visual { position: relative; height: 151px; margin: 22px 0 21px; border-radius: 11px; overflow: hidden; border: 1px solid rgba(255,255,255,.055); }
+.service-web { background: linear-gradient(125deg, #243748, #284f50); padding: 15px 18px; }
+.web-nav { display: flex; align-items: center; gap: 9px; }
+.web-nav i { height: 8px; width: 30px; background: #a6e9dc; border-radius: 2px; margin-right: auto; }
+.web-nav span { height: 3px; width: 24px; background: #73949c; border-radius: 6px; }
+.web-splash { position: absolute; left: 18px; top: 45px; }
+.web-splash div { width: 76px; height: 8px; background: white; border-radius: 2px; margin-bottom: 8px; }
+.web-splash span { display: block; width: 92px; height: 4px; background: #80a3a6; border-radius: 3px; margin-bottom: 4px; }
+.web-splash span:nth-child(3) { width: 72px; }
+.web-splash b { display: block; height: 15px; width: 62px; background: var(--accent); border-radius: 3px; margin-top: 11px; }
+.web-tiles { display: flex; gap: 5px; position: absolute; right: 18px; bottom: -12px; transform: rotate(-9deg); }
+.web-tiles i { width: 47px; height: 82px; border-radius: 7px; background: #68b2aa; box-shadow: 1px 5px 9px rgba(0,0,0,.15); }
+.web-tiles i:nth-child(2) { background: #c3dbc8; margin-top: -12px; }.web-tiles i:nth-child(3) { background: #61949d; margin-top: 9px; }
+.service-calendar { background: #1b3b43; padding: 16px 22px; }
+.calendar-head { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 12px; }
+.calendar-head span { height: 8px; width: 100px; background: #def8ef; border-radius: 3px; }.calendar-head i { font-style: normal; font-size: 14px; color: #aac5c8; }
+.calendar-week,.calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.calendar-week b { font-size: 8px; color: #71949a; }.calendar-days { margin-top: 8px; }.calendar-days i { font: 600 10px var(--display); font-style: normal; padding: 8px 0; color: #d3e5e5; }.calendar-days .active-day { color: #0a2a28; border-radius: 6px; background: var(--accent); }
+.calendar-tag { position: absolute; right: 19px; bottom: 13px; background: #e1f8ee; border-radius: 5px; color: #126a5a; padding: 7px 11px; font: 700 8px var(--display); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.service-system { background: linear-gradient(140deg, #263a50, #1c3648); padding: 15px 18px; }
+.system-bar { display: flex; justify-content: space-between; }.system-bar i { background: #a6d8ce; border-radius: 2px; height: 7px; width: 70px; }.system-bar span { background: #618a9a; border-radius: 3px; height: 7px; width: 28px; }
+.system-chart { margin-top: 13px; height: 80px; display: flex; gap: 18px; }.chart-left { display: flex; flex-direction: column; gap: 9px; width: 35%; }.chart-left span { display: block; height: 15px; border-radius: 4px; background: #35586b; }.chart-bars { display: flex; gap: 9px; align-items: end; flex: 1; padding: 3px 9px; background: rgba(2,20,37,.22); border-radius: 5px; }.chart-bars i { flex: 1; background: #45c9be; border-radius: 2px 2px 0 0; }.chart-bars i:nth-child(1) { height: 30%; }.chart-bars i:nth-child(2) { height: 48%; }.chart-bars i:nth-child(3) { height: 39%; }.chart-bars i:nth-child(4) { height: 71%; }.chart-bars i:nth-child(5) { height: 56%; }.chart-bars i:nth-child(6) { height: 92%; }.system-footer { display: flex; gap: 9px; margin-top: 8px; }.system-footer span { height: 6px; width: 43px; border-radius: 3px; background: #587d89; }
+.service-card h3 { font-size: 22px; letter-spacing: -1px; margin: 3px 0 12px; }.service-card p { color: #a3b6bf; font-size: 13px; line-height: 1.85; flex-grow: 1; min-height: 76px; margin-bottom: 23px; }
+.text-link { display: inline-flex; align-items: center; gap: 14px; font: 700 12px var(--display); color: var(--accent); }.text-link span { transition: transform .2s; }.text-link:hover span { transform: translate(3px,-3px); }
+/* ----- FIM - SERVICOS ----- */
+
+/* ----- INICIO - PROJETOS ----- */
+.work-section { background: #101c29; }
+.project-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 19px; }
+.project-card { background: #182936; border: 1px solid #2b4350; border-radius: 17px; overflow: hidden; transition: transform .25s, border-color .25s; }
+.project-card:hover { transform: translateY(-6px); border-color: #407872; }
+.project-art { position: relative; height: 323px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.project-art-ms { background: linear-gradient(120deg, #263a42, #39494d 48%, #182a31); }
+.project-art-ms:before { content:''; position: absolute; width: 360px; height: 360px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; left: 5%; top: -42%; }
+.project-art-ms:after { content:''; position: absolute; height: 120px; width: 600px; background: rgba(255,255,255,.035); transform: rotate(-24deg); }
+.project-watermark { position: absolute; color: rgba(255,255,255,.045); font: 700 240px var(--display); letter-spacing: -35px; right: -27px; bottom: -65px; z-index: 0; }
+.project-phone { position: relative; z-index: 2; width: 176px; height: 292px; border: 6px solid #0d171c; background: linear-gradient(160deg,#0b181b,#222d2d); border-radius: 27px 27px 0 0; margin-top: 53px; box-shadow: 0 5px 0 1px #687c79 inset, 0 20px 60px rgba(0,0,0,.4); text-align: center; overflow: hidden; }
+.phone-speaker { margin: 7px auto 15px; background: #415150; width: 33px; height: 5px; border-radius: 8px; }
+.phone-barbershop { font: 700 19px var(--display); color: #e4ddcf; margin-bottom: 27px; }.phone-barbershop span { display: block; font-size: 7px; letter-spacing: 3px; margin-top: 0; }
+.phone-hero-title { color: #f1e6d6; font: 700 19px/1.2 var(--display); letter-spacing: -.8px; margin-bottom: 19px; }.phone-pill { display: inline-block; border: 1px solid #d7b89a; color: #edcdac; padding: 8px 11px; font-size: 8px; border-radius: 4px; }
+.phone-bottom { display: flex; gap: 5px; justify-content: center; margin-top: 32px; }.phone-bottom span { height: 58px; width: 40px; background: #49534b; border-radius: 6px 6px 0 0; }.phone-bottom span:nth-child(2) { background: #8c8b7a; }.phone-bottom span:nth-child(3) { background: #4a5655; }
+.project-glow { position: absolute; z-index: 1; width: 300px; height: 300px; border-radius: 50%; background: #7b857b; filter: blur(100px); opacity: .2; }
+.project-art-bilhalva { background: radial-gradient(circle at 50% 35%, #263c3f, #111e21 75%); flex-direction: column; }
+.project-art-bilhalva:before,.project-art-bilhalva:after { content:''; position: absolute; width: 330px; height: 330px; border-radius: 50%; border: 1px solid rgba(213,203,160,.1); }.project-art-bilhalva:after { height: 265px; width: 265px; }
+.project-kicker-art { color: #b3ad91; font: 600 8px var(--display); letter-spacing: 2px; margin-bottom: 25px; position: relative; z-index: 2; }
+.bilhalva-symbol { display: grid; place-items: center; width: 70px; height: 70px; border: 2px solid #c6b891; border-radius: 50%; font: 700 46px Georgia, serif; color: #d9cca5; position: relative; z-index: 2; }
+.bilhalva-name { margin-top: 14px; color: #e1d5b6; font: 700 24px/1 var(--display); letter-spacing: 4px; position: relative; z-index: 2; }.bilhalva-name span { display: block; text-align: center; letter-spacing: 4px; margin-top: 5px; font-size: 8px; }
+.project-art-bilhalva .project-watermark { color: rgba(213,204,164,.035); right: -2%; }
+.project-info { padding: 25px 27px 27px; display: flex; align-items: end; justify-content: space-between; gap: 15px; }.project-tag { color: var(--accent); font: 700 9px var(--display); letter-spacing: 1.4px; margin-bottom: 12px; }.project-info h3 { font-size: 25px; letter-spacing: -1px; margin: 0 0 8px; }.project-info p { max-width: 390px; font-size: 12px; line-height: 1.8; color: #9ab1bb; margin: 0; }.project-arrow { flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 9px; border: 1px solid #54716f; color: var(--accent); font-size: 22px; transition: background .2s; }.project-arrow:hover { background: rgba(59,224,200,.1); }
+.project-note { text-align: right; color: #718a95; font-size: 10px; margin: 13px 0 0; }
+/* ----- FIM - PROJETOS ----- */
+
+/* ----- INICIO - BENEFICIOS ----- */
+.benefits-section { background: linear-gradient(145deg, #173139, #132733 65%, #101f2b); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(50px, 8vw, 140px); align-items: center; }
+.benefits-grid h2 { margin-bottom: 23px; }.benefits-grid > div:first-child > p { color: #a4bdc2; line-height: 1.85; font-size: 14px; max-width: 470px; margin-bottom: 28px; }.benefits-grid .btn { padding: 16px 20px; }
+.benefits-list { border-top: 1px solid rgba(255,255,255,.16); }
+.benefit { display: flex; align-items: flex-start; gap: 19px; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+.benefit-star { color: var(--accent); font-size: 21px; }.benefit > div { flex: 1; }.benefit h3 { font-size: 17px; letter-spacing: -.6px; margin: 0 0 6px; }.benefit p { font-size: 12px; line-height: 1.7; color: #95b2b9; margin: 0; }.benefit-num { color: #7899a0; font: 600 10px var(--display); }
+/* ----- FIM - BENEFICIOS ----- */
+
+/* ----- INICIO - PROCESSO ----- */
+.process-section { background: var(--light); color: var(--light-text); }
+.process-section .section-kicker { color: #087d6c; }.process-section .section-head h2 span { color: #168a78; }.process-section .section-head > p { color: #5b7276; }
+.process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 70px; }
+.process-grid article { padding: 27px 28px 30px; border-top: 2px solid #93bdb4; background: white; border-radius: 0 0 13px 13px; }
+.process-count { font: 700 44px var(--display); letter-spacing: -2px; color: #0d7c6b; display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }.process-count span { font: 20px var(--display); color: #7bb6a9; }
+.process-grid h3 { font-size: 21px; letter-spacing: -1px; margin-bottom: 9px; }.process-grid p { color: #5f7578; font-size: 13px; line-height: 1.8; margin: 0; }
+/* ----- FIM - PROCESSO ----- */
+
+/* ----- INICIO - FAQ ----- */
+.faq-section { background: #101d2a; }
+.faq-grid { display: grid; grid-template-columns: .7fr 1fr; gap: clamp(55px, 8vw, 130px); }
+.faq-grid h2 { margin-bottom: 19px; }.faq-grid > div:first-child > p { font-size: 14px; line-height: 1.85; color: #99b0bc; max-width: 300px; }
+.faq-list { border-top: 1px solid rgba(255,255,255,.16); }
+.faq-list details { border-bottom: 1px solid rgba(255,255,255,.16); padding: 0; }.faq-list summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 24px 3px; cursor: pointer; font: 600 15px var(--display); }.faq-list summary::-webkit-details-marker { display: none; }.faq-list summary::marker { content:''; }.faq-plus { width: 29px; height: 29px; border: 1px solid #44626c; border-radius: 7px; color: var(--accent); font: 400 22px var(--display); display: grid; place-items: center; flex-shrink: 0; transition: transform .2s, background .2s; }.faq-list details[open] .faq-plus { transform: rotate(45deg); background: rgba(59,224,200,.12); }.faq-list details p { margin: -5px 40px 24px 3px; font-size: 13px; line-height: 1.9; color: #a6bac3; max-width: 570px; }
+/* ----- FIM - FAQ ----- */
+
+/* ----- INICIO - CONTATO ----- */
+.contact-section { padding-top: 25px; padding-bottom: 115px; background: #101d2a; }
+.contact-panel { display: grid; grid-template-columns: 1fr .86fr; min-height: 560px; gap: 65px; align-items: center; position: relative; overflow: hidden; border: 1px solid #355f60; border-radius: 24px; background: radial-gradient(circle at 0% 0%,#20474a 0,#17343d 46%,#17303b 100%); padding: 68px 70px; }
+.contact-art { position: absolute; z-index: 0; inset: 0 45% 0 0; overflow: hidden; pointer-events: none; }.contact-big-g { position: absolute; bottom: -220px; left: -60px; font: 700 710px var(--display); color: rgba(60,227,201,.043); line-height: 1; }.contact-asterisk { position: absolute; color: rgba(59,224,200,.1); font-size: 160px; top: -80px; left: 160px; }
+.contact-copy { position: relative; z-index: 1; }.contact-copy h2 { font-size: clamp(35px, 3.9vw, 51px); max-width: 495px; }.contact-copy h2 span { color: var(--accent); }.contact-copy > p { color: #b5cbd0; font-size: 14px; line-height: 1.85; margin: 23px 0 25px; max-width: 420px; }.contact-tip { display: flex; align-items: flex-start; gap: 10px; color: #a4bdc1; font-size: 11px; line-height: 1.7; max-width: 330px; }.contact-tip span:first-child { color: var(--accent); font-size: 19px; }
+.contact-form { position: relative; z-index: 1; padding: 31px; border: 1px solid #426265; border-radius: 15px; background: #152833; box-shadow: 0 24px 50px rgba(0,0,0,.14); }
+.form-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }.form-heading h3 { margin: 0; font-size: 19px; letter-spacing: -.7px; }.form-heading span { color: var(--accent); font-size: 22px; }
+.field { margin-bottom: 16px; }.field label { display: block; font: 600 11px var(--display); color: #d9e9e9; margin-bottom: 8px; }.field input, .field select, .field textarea { width: 100%; appearance: none; color: #f1fbfa; background: #1b3440; border: 1px solid #345261; border-radius: 7px; padding: 13px 14px; font-size: 12px; outline: 0; transition: border-color .2s, box-shadow .2s; }.field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a5b5bf' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 38px; }.field select option { background: #1b3440; }.field textarea { resize: vertical; min-height: 95px; }.field input::placeholder,.field textarea::placeholder { color: #849fa9; }.field input:focus,.field textarea:focus,.field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,224,200,.07); }.btn-full { width: 100%; min-height: 49px; }.form-feedback { color: var(--accent-light); font-size: 11px; line-height: 1.6; margin: 9px 0 0; overflow-wrap: anywhere; }.form-feedback:empty { display: none; }.form-disclaimer { color: #78929d; font-size: 9px; line-height: 1.7; display: block; text-align: center; margin-top: 11px; }
+/* ----- FIM - CONTATO ----- */
+
+/* ----- INICIO - RODAPE ----- */
+.site-footer { background: #0b1620; border-top: 1px solid rgba(255,255,255,.07); }
+.footer-main { display: flex; justify-content: space-between; gap: 50px; padding: 69px 0; }.brand-footer { width: max-content; }.footer-main p { color: #819ba6; font-size: 12px; line-height: 1.9; margin: 22px 0 0; }.footer-nav { display: flex; flex-direction: column; gap: 17px; padding-top: 7px; }.footer-right { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }.footer-right > span { font: 700 15px var(--display); }.footer-right a { font-size: 12px; color: var(--accent); }.footer-bottom { border-top: 1px solid rgba(255,255,255,.09); min-height: 72px; gap: 20px; justify-content: space-between; font-size: 10px; color: #7f96a1; }.footer-bottom a:hover { color: var(--accent); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%,120px); opacity: 0; pointer-events: none; z-index: 200; padding: 14px 20px; background: #eafff8; color: #0b4d43; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.2); font-size: 12px; transition: transform .25s, opacity .25s; text-align: center; max-width: calc(100% - 32px); }.toast.is-visible { opacity: 1; transform: translate(-50%,0); }
+/* ----- FIM - RODAPE ----- */
+
+/* ----- INICIO - ANIMACOES ----- */
+@media (prefers-reduced-motion: no-preference) { .reveal { opacity: 0; transform: translateY(24px); transition: transform .6s ease, opacity .6s ease; }.reveal.revealed { opacity: 1; transform: translateY(0); }.service-card.revealed:hover,.project-card.revealed:hover { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms!important; scroll-behavior: auto!important; transition-duration: .01ms!important; } }
+/* ----- FIM - ANIMACOES ----- */
+
+/* ----- INICIO - RESPONSIVIDADE TABLET ----- */
+@media (max-width: 1060px) {
+  .container { width: min(100% - 52px, 1180px); }
+  .header-inner { gap: 22px; }.main-nav { gap: 19px; }.header-cta { display: none; }
+  .hero-grid { gap: 22px; grid-template-columns: 1.02fr .98fr; }
+  .hero h1 { font-size: clamp(44px, 5.2vw, 58px); letter-spacing: -2.9px; }
+  .hero-description { font-size: 14px; }.floating-card-top { right: 0; }.floating-card-bottom { left: -9px; }
+  .contact-panel { padding: 45px; gap: 30px; }.project-art { height: 295px; }
+  .service-card { padding: 21px; }.service-card h3 { font-size: 20px; }
+}
+@media (max-width: 800px) {
+  .site-header { height: 75px; }.site-header.is-scrolled { height: 69px; }
+  .main-nav { position: fixed; top: 69px; left: 0; right: 0; display: flex; flex-direction: column; background: #122431; border-bottom: 1px solid #30565d; padding: 24px 26px 30px; gap: 0; opacity: 0; transform: translateY(-15px); pointer-events: none; transition: transform .2s, opacity .2s; max-height: calc(100vh - 69px); overflow-y: auto; box-shadow: 0 30px 60px rgba(0,0,0,.28); }
+  .main-nav.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }.main-nav a { font-size: 17px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .menu-toggle { display: flex; margin-left: auto; }.menu-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }.menu-toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }.menu-toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .hero { padding-top: 128px; }.hero-grid { grid-template-columns: 1fr; }.hero-copy { padding: 0; }.hero h1 { max-width: 660px; }.hero-description { max-width: 585px; }.hero-visual { max-width: 610px; margin-inline: auto; margin-top: 10px; }.hero-bottom { padding-top: 8px; }
+  .section { padding: 87px 0; }.hero { padding-top: 125px; padding-bottom: 32px; }
+  .section-head { gap: 24px; flex-direction: column; align-items: start; }.section-head > p { max-width: 540px; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }.service-card:last-child { grid-column: span 2; }.service-card:last-child .service-visual { max-width: 400px; }
+  .project-grid { grid-template-columns: 1fr 1fr; }.project-art { height: 265px; }.bilhalva-name { font-size: 20px; }.project-watermark { font-size: 180px; }
+  .benefits-grid { grid-template-columns: 1fr; gap: 50px; }.faq-grid { grid-template-columns: 1fr; gap: 24px; }.contact-panel { grid-template-columns: 1fr; }.contact-copy h2 { max-width: 570px; }.contact-form { width: 100%; max-width: 610px; }.contact-art { inset: 0; }
+}
+/* ----- FIM - RESPONSIVIDADE TABLET ----- */
+
+/* ----- INICIO - RESPONSIVIDADE CELULAR ----- */
+@media (max-width: 560px) {
+  html { scroll-padding-top: 75px; }.container { width: calc(100% - 36px); }
+  .brand-mark { width: 35px; height: 35px; }.brand-wordmark { font-size: 18px; }
+  .hero { padding-top: 114px; min-height: 0; }.eyebrow { font-size: 10px; line-height: 1.35; padding: 9px 11px; }.hero h1 { font-size: clamp(39px, 10.5vw, 51px); letter-spacing: -2.5px; margin: 22px 0 19px; }.hero-description { font-size: 14px; line-height: 1.8; margin-bottom: 24px; }.hero-actions { gap: 10px; }.hero-actions .btn { min-height: 51px; padding: 0 16px; font-size: 12px; flex: 1; gap: 8px; }.hero-proof { margin-top: 30px; }.hero-visual { height: 340px; margin-top: 28px; }.interface-window { transform: none; min-height: 250px; }.window-body { height: 250px; }.window-top { height: 32px; }.window-url { font-size: 7px; padding: 5px; }.mock-sidebar { width: 41px; padding: 13px 4px; gap: 5px; }.mock-sidebar-logo { font-size: 15px; margin-bottom: 7px; }.sidebar-line { width: 28px; height: 28px; }.tiny-icon { font-size: 14px; }.mock-main { padding: 13px 10px; }.mock-heading h2 { font-size: 13px; }.mock-heading small { font-size: 6px; }.mock-date { font-size: 7px; padding: 7px 5px; }.mock-stat-row { gap: 6px; margin: 12px 0; }.mock-stat { padding: 8px; }.mock-stat span { font-size: 7px; }.mock-stat strong,.mock-stat-accent strong { font-size: 15px; }.mock-stat small { font-size: 6px; }.mock-list-header { font-size: 8px; margin-bottom: 2px; }.mock-list-header span { font-size: 7px; }.mock-appointment { gap: 5px; padding: 7px 0; }.mock-time { font-size: 7px; width: 25px; }.avatar { width: 19px; height: 19px; font-size: 6px; }.mock-appointment b { font-size: 7px; }.mock-appointment small { font-size: 6px; }.appointment-status { font-size: 6px; padding: 4px; }.floating-card { padding: 9px 10px; gap: 7px; }.floating-card-top { top: 6px; right: -6px; }.floating-card-bottom { left: -6px; bottom: 0; }.floating-icon, .floating-spark { width: 25px; height: 25px; font-size: 14px; }.floating-card strong { font-size: 9px; }.floating-card small { font-size: 7px; }.orbit { width: 320px; height: 320px; }.mock-caption { right: 0; bottom: 45px; font-size: 7px; }.hero-bottom { display: none; }
+  .section { padding: 73px 0; }.hero { padding-top: 114px; padding-bottom: 30px; }.section-head { margin-bottom: 30px; }.section-head h2, .benefits-grid h2, .faq-grid h2, .contact-copy h2 { font-size: clamp(33px, 9vw, 42px); letter-spacing: -1.8px; }.section-kicker { font-size: 9px; margin-bottom: 14px; }.section-head > p { font-size: 13px; }
+  .services-grid,.project-grid,.process-grid { grid-template-columns: 1fr; }.service-card:last-child { grid-column: auto; }.service-card:last-child .service-visual { max-width: none; }.service-visual { height: 150px; }.service-card { padding: 21px; }.service-card p { min-height: 0; }
+  .project-art { height: 280px; }.project-phone { margin-top: 40px; }.project-info { padding: 21px; }.project-info h3 { font-size: 23px; }.project-note { text-align: left; line-height: 1.6; }.benefits-grid { gap: 32px; }.benefit { padding: 19px 0; gap: 12px; }.benefit h3 { font-size: 16px; }
+  .process-grid { gap: 12px; margin-top: 34px; }.process-grid article { padding: 23px; }.process-count { margin-bottom: 17px; font-size: 37px; }
+  .faq-list summary { font-size: 13px; padding: 20px 0; }.faq-list details p { font-size: 12px; line-height: 1.8; }
+  .contact-section { padding-top: 12px; padding-bottom: 76px; }.contact-panel { padding: 35px 22px 22px; gap: 27px; border-radius: 17px; }.contact-copy > p { font-size: 13px; margin: 19px 0; }.contact-form { padding: 21px 17px; }.form-heading h3 { font-size: 17px; }
+  .footer-main { flex-direction: column; gap: 33px; padding: 48px 0; }.footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }.footer-bottom { padding: 22px 0; flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 355px) { .hero-actions { flex-direction: column; }.hero-actions .btn { width: 100%; flex: auto; }.mock-stat-accent strong { font-size: 12px; }.mock-appointment small { display: none; }.appointment-status { font-size: 5px; } }
+/* ----- FIM - RESPONSIVIDADE CELULAR ----- */
+
+/* ----- INICIO - LOGOTIPO OFICIAL GIGA DEV ----- */
+.brand-logo { display:block; width: 146px; height: auto; object-fit:contain; flex:0 0 auto; }
+.brand-footer .brand-logo { width: 166px; }
+.whatsapp-fab { position:fixed; right:24px; bottom:24px; z-index:85; display:flex; align-items:center; justify-content:center; gap:10px; padding:13px 17px; border-radius:999px; background:#27cfad; color:#0b2930; font:700 13px var(--display); box-shadow:0 12px 30px rgba(0,0,0,.27); transition:transform .2s,background .2s; }
+.whatsapp-fab svg { width:23px; height:23px; flex-shrink:0; }
+.whatsapp-fab:hover { transform:translateY(-3px); background:#70f4e1; }
+@media (max-width: 768px) {
+  .brand-logo { width:128px; }
+  .brand-footer .brand-logo { width:154px; }
+}
+@media (max-width: 560px) {
+  .brand-logo { width:116px; }
+  .whatsapp-fab { right:14px; bottom:14px; width:52px; height:52px; padding:0; }
+  .whatsapp-fab span { display:none; }
+}
+/* ----- FIM - LOGOTIPO OFICIAL GIGA DEV ----- */
+
+
+/* ----- INICIO - GIGA DEV 2.1: SPOTLIGHT DO CURSOR ----- */
+.cursor-spotlight {
+  display: none;
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(59,224,200,.115) 0%, rgba(59,224,200,.045) 35%, transparent 70%);
+  z-index: 6;
+  opacity: 0;
+  transform: translate3d(-600px, -600px, 0);
+  transition: opacity .28s ease;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-spotlight.is-enabled { display: block; }
+  .cursor-spotlight.is-visible { opacity: 1; }
+}
+/* ----- FIM - GIGA DEV 2.1: SPOTLIGHT DO CURSOR ----- */
+
+/* ----- INICIO - GIGA DEV 2.1: BOTOES MAGNETICOS ----- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .magnetic-btn { translate: var(--magnet-x, 0px) var(--magnet-y, 0px); transition: translate .22s ease-out, transform .2s, box-shadow .2s, background .2s; }
+}
+/* ----- FIM - GIGA DEV 2.1: BOTOES MAGNETICOS ----- */
+
+/* ----- INICIO - GIGA DEV 2.1: TILT DOS CARTOES DE SERVICOS ----- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-card.tilt-card { position: relative; transform-style: preserve-3d; }
+  .service-card.tilt-card::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: radial-gradient(230px circle at var(--shine-x, 50%) var(--shine-y, 50%), rgba(118,255,227,.13), transparent 72%);
+    pointer-events: none; opacity: 0; transition: opacity .24s ease;
+  }
+  .service-card.tilt-card.is-tilting::after { opacity: 1; }
+  .service-card.tilt-card.revealed,
+  .service-card.tilt-card.revealed:hover {
+    transform: perspective(950px) translateY(var(--hover-lift, 0px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform .20s ease-out, opacity .6s ease, border-color .24s, box-shadow .24s;
+  }
+  .service-card.tilt-card.revealed:hover { --hover-lift: -6px; }
+  .service-card.tilt-card.revealed:not(:hover) { --hover-lift: 0px; }
+  .service-card.tilt-card.is-tilting { will-change: transform; }
+}
+/* ----- FIM - GIGA DEV 2.1: TILT DOS CARTOES DE SERVICOS ----- */
+
+/* ----- INICIO - GIGA DEV 2.1: SCROLL REVEAL ----- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { transition-delay: var(--reveal-delay, 0ms); }
+}
+/* ----- FIM - GIGA DEV 2.1: SCROLL REVEAL ----- */
+
+/* ----- INICIO - GIGA DEV 2.1: VOLTAR AO TOPO ----- */
+.back-to-top {
+  position: fixed; right: 27px; bottom: 91px; z-index: 84;
+  display: grid; place-items: center; width: 47px; height: 47px;
+  border: 1px solid rgba(123,219,206,.43); border-radius: 14px;
+  background: #1b3440; color: #c9fff2; box-shadow: 0 10px 26px rgba(0,0,0,.22);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s ease, background .2s ease;
+}
+.back-to-top svg { width: 23px; height: 23px; }
+.back-to-top.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.back-to-top:hover { background: #29515a; }
+@media (max-width: 560px) {
+  .back-to-top { right: 17px; bottom: 80px; width: 46px; height: 46px; }
+}
+/* ----- FIM - GIGA DEV 2.1: VOLTAR AO TOPO ----- */
+
+/* ----- INICIO - VIDEO DE FUNDO GIGA DEV ----- */
+
+.hero {
+  isolation: isolate;
+}
+
+.giga-hero-video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #101c29;
+}
+
+.giga-hero-poster,
+.giga-hero-video,
+.giga-hero-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.giga-hero-poster {
+  background: #101c29
+    url("assets/hero-poster.webp")
+    center center / cover no-repeat;
+}
+
+.giga-hero-video {
+  object-fit: cover;
+  object-position: center;
+
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+
+.giga-hero-video-bg.is-ready
+.giga-hero-video {
+  opacity: 1;
+}
+
+.giga-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(16,28,41,.93) 0%,
+    rgba(16,28,41,.80) 45%,
+    rgba(16,28,41,.58) 100%
+  );
+}
+
+.hero > .container {
+  z-index: 1;
+}
+
+/* Celular */
+@media (max-width: 768px) {
+  .giga-hero-overlay {
+    background: rgba(16,28,41,.78);
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .giga-hero-video {
+    display: none;
+  }
+}
+
+/* Ajustes de carregamento progressivo e estabilidade visual */
+.hero { background: #101c29; }
+.giga-hero-video-bg { z-index: 0; }
+.giga-hero-poster { background-color: #101c29; }
+.giga-hero-video { display: block; }
+.giga-hero-video-bg.is-ready .giga-hero-video { opacity: 1; }
+/* ----- FIM - VIDEO DE FUNDO GIGA DEV ----- */
+
+
+/* ----- INICIO - ANIMACAO DE ENTRADA GIGA DEV ----- */
+
+.giga-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle at center,
+      #193c45 0%,
+      #101c29 55%,
+      #0b151f 100%);
+
+  pointer-events: none;
+
+  animation: gigaIntroExit .45s ease 1s forwards;
+}
+
+.giga-intro-content {
+  text-align: center;
+  padding: 24px;
+}
+
+.giga-intro-logo {
+  display: block;
+  width: min(235px, 65vw);
+  height: auto;
+  margin: 0 auto 22px;
+
+  opacity: 0;
+
+  animation: gigaLogoEnter .65s
+    cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.giga-intro-text {
+  color: #a5b5bf;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.6;
+
+  opacity: 0;
+
+  animation: gigaTextEnter .5s ease .3s forwards;
+}
+
+.giga-intro-line {
+  width: 140px;
+  height: 2px;
+  margin: 20px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #3be0c8,
+    transparent
+  );
+
+  transform: scaleX(0);
+
+  animation: gigaLineEnter .65s ease .2s forwards;
+}
+
+/* Entrada suave do logotipo */
+@keyframes gigaLogoEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Entrada do texto */
+@keyframes gigaTextEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Linha turquesa */
+@keyframes gigaLineEnter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Saida suave da introducao */
+@keyframes gigaIntroExit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Respeitar preferencias de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .giga-intro {
+    display: none;
+  }
+}
+
+/* ----- FIM - ANIMACAO DE ENTRADA GIGA DEV ----- */
+
+</style>
+</head>
+<body><!-- ----- INICIO - ANIMACAO DE ENTRADA GIGA DEV ----- -->
+<div aria-hidden="true" class="giga-intro">
+<div class="giga-intro-content">
+<img alt="" class="giga-intro-logo" decoding="async" height="107" src="logo-gigadev.png" width="235"/>
+<p class="giga-intro-text">TECNOLOGIA QUE IMPULSIONA NEGÓCIOS</p>
+<div class="giga-intro-line"></div>
+</div>
+</div>
+<!-- ----- FIM - ANIMACAO DE ENTRADA GIGA DEV ----- -->
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div aria-hidden="true" class="ambient ambient-one"></div>
+<div aria-hidden="true" class="ambient ambient-two"></div>
+<!-- ----- INICIO - SPOTLIGHT DO CURSOR ----- -->
+<div aria-hidden="true" class="cursor-spotlight"></div>
+<!-- ----- FIM - SPOTLIGHT DO CURSOR ----- -->
+<!-- ----- INICIO - CABECALHO ----- -->
+<header class="site-header" id="inicio">
+<div class="container header-inner">
+<a aria-label="Giga Dev, voltar ao início" class="brand" href="#inicio">
+<img alt="Giga Dev" class="brand-logo" height="68" src="logo-gigadev.png" width="152"/>
+</a>
+<nav aria-label="Navegação principal" class="main-nav" id="nav-principal">
+<a href="#servicos">Serviços</a>
+<a href="#projetos">Projetos</a>
+<a href="#processo">Como funciona</a>
+<a href="#perguntas">Dúvidas</a>
+</nav>
+<a class="btn btn-small btn-primary header-cta magnetic-btn" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+<button aria-controls="nav-principal" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" type="button">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- ----- FIM - CABECALHO ----- -->
+<main id="conteudo">
+<!-- ----- INICIO - HERO ----- -->
+<section aria-labelledby="hero-titulo" class="hero section"><!-- ----- INICIO - FUNDO COM IMAGEM + VIDEO GIGA DEV ----- -->
+<div aria-hidden="true" class="giga-hero-video-bg">
+<div class="giga-hero-poster"></div>
+<video class="giga-hero-video" disablepictureinpicture="" loop="" muted="" playsinline="" preload="none"></video>
+<div class="giga-hero-overlay"></div>
+</div>
+<!-- ----- FIM - FUNDO COM IMAGEM + VIDEO GIGA DEV ----- -->
+<div class="container hero-grid">
+<div class="hero-copy">
+<div class="eyebrow"><span class="eyebrow-dot"></span> Tecnologia que faz sentido para o seu negócio</div>
+<h1 id="hero-titulo">Seu negócio merece uma presença digital <em>de verdade.</em></h1>
+<p class="hero-description">Criamos sites modernos e sistemas de agendamento que valorizam sua marca, facilitam sua rotina e tornam a experiência dos seus clientes mais simples.</p>
+<div class="hero-actions">
+<a class="btn btn-primary btn-large" href="#contato">Quero meu projeto <span aria-hidden="true" class="arrow">↗</span></a>
+<a class="btn btn-outline btn-large" href="#servicos">Explorar soluções <span aria-hidden="true">↓</span></a>
+</div>
+<div class="hero-proof">
+<div aria-hidden="true" class="proof-icon">✦</div>
+<p><strong>Feito sob medida.</strong><span>Sem soluções complicadas ou desnecessárias.</span></p>
+</div>
+</div>
+<div aria-label="Prévia ilustrativa de um painel de agendamentos" class="hero-visual">
+<div aria-hidden="true" class="orbit orbit-a"></div>
+<div aria-hidden="true" class="orbit orbit-b"></div>
+<div aria-hidden="true" class="visual-glow"></div>
+<div class="interface-window">
+<div class="window-top">
+<div aria-hidden="true" class="window-dots"><i></i><i></i><i></i></div>
+<div class="window-url"><span class="lock-icon">◈</span> seu-negocio.com.br / painel</div>
+<div aria-hidden="true" class="window-more">•••</div>
+</div>
+<div class="window-body">
+<div aria-hidden="true" class="mock-sidebar">
+<div class="mock-sidebar-logo">G<span>.</span></div>
+<div class="sidebar-line selected"><span class="tiny-icon">▦</span></div>
+<div class="sidebar-line"><span class="tiny-icon">▤</span></div>
+<div class="sidebar-line"><span class="tiny-icon">◷</span></div>
+<div class="sidebar-line"><span class="tiny-icon">⚙</span></div>
+</div>
+<div class="mock-main">
+<div class="mock-heading"><div><small>VISÃO GERAL</small><h2>Seus agendamentos</h2></div><span class="mock-date">Hoje <span aria-hidden="true">⌄</span></span></div>
+<div class="mock-stat-row">
+<div class="mock-stat"><span>Agendamentos</span><strong>08</strong><small>Agenda ilustrativa</small></div>
+<div class="mock-stat mock-stat-accent"><span>Disponibilidade</span><strong>Online</strong><small>24 horas por dia*</small></div>
+</div>
+<div class="mock-list-header"><strong>Próximos horários</strong><span>Ver agenda ↗</span></div>
+<div class="mock-appointment"><span class="mock-time">09:00</span><span class="avatar avatar-one">AM</span><div><b>Corte de cabelo</b><small>Reserva de exemplo</small></div><span class="appointment-status">Confirmado</span></div>
+<div class="mock-appointment"><span class="mock-time">10:30</span><span class="avatar avatar-two">JP</span><div><b>Barba</b><small>Reserva de exemplo</small></div><span class="appointment-status">Confirmado</span></div>
+<div class="mock-appointment"><span class="mock-time">14:00</span><span class="avatar avatar-three">LC</span><div><b>Corte + barba</b><small>Reserva de exemplo</small></div><span class="appointment-status pending">Pendente</span></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="floating-card floating-card-top"><span class="floating-icon">✓</span><div><strong>Mais praticidade</strong><small>Para você e seu cliente</small></div></div>
+<div aria-hidden="true" class="floating-card floating-card-bottom"><span class="floating-spark">✳</span><div><strong>Seu negócio. Seu jeito.</strong><small>Experiência personalizada</small></div></div>
+<span class="mock-caption">* Interface demonstrativa, não representa dados reais.</span>
+</div>
+</div>
+<div class="container hero-bottom"><span class="mini-cross">✳</span><span>Design, tecnologia e simplicidade trabalhando juntos.</span><span class="hero-bottom-line"></span><span>GIGA DEV / ESTÚDIO DIGITAL</span></div>
+</section>
+<!-- ----- FIM - HERO ----- -->
+<!-- ----- INICIO - SERVICOS ----- -->
+<section aria-labelledby="servicos-titulo" class="section services-section" id="servicos">
+<div class="container">
+<div class="section-head">
+<div><span class="section-kicker">01 / O QUE FAZEMOS</span><h2 id="servicos-titulo">Soluções digitais para <span>tirar ideias do papel.</span></h2></div>
+<p>Do primeiro site a um sistema completo: tecnologia pensada para resolver necessidades reais do seu negócio.</p>
+</div>
+<div class="services-grid">
+<article class="service-card tilt-card"><div class="service-card-top"><span class="service-index">01</span><span aria-hidden="true" class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="19" x="2.5" y="4"></rect><path d="M2.5 9h19M7 6.6h.01M10 6.6h.01"></path></svg></span></div><div aria-hidden="true" class="service-visual service-web"><div class="web-nav"><i></i><span></span><span></span></div><div class="web-splash"><div></div><span></span><span></span><b></b></div><div class="web-tiles"><i></i><i></i><i></i></div></div><h3>Sites profissionais</h3><p>Sites institucionais e páginas de vendas com identidade própria, navegação intuitiva e ótima experiência no celular.</p><a class="text-link" data-service="Site profissional" href="#contato">Quero um site <span aria-hidden="true">↗</span></a></article>
+<article class="service-card featured tilt-card"><div class="service-card-top"><span class="service-index">02</span><span aria-hidden="true" class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18M8 14h2M13 14h2M8 17h2"></path></svg></span></div><div aria-hidden="true" class="service-visual service-calendar"><div class="calendar-head"><span></span><i>‹　 ›</i></div><div class="calendar-week"><b>S</b><b>T</b><b>Q</b><b>Q</b><b>S</b><b>S</b><b>D</b></div><div class="calendar-days"><i>10</i><i>11</i><i>12</i><i class="active-day">13</i><i>14</i><i>15</i><i>16</i></div><div class="calendar-tag">✓ Horário confirmado</div></div><h3>Agendamentos online</h3><p>Seu cliente reserva horários com facilidade, enquanto você organiza a agenda e acompanha o atendimento.</p><a class="text-link" data-service="Sistema de agendamentos" href="#contato">Quero uma agenda online <span aria-hidden="true">↗</span></a></article>
+<article class="service-card tilt-card"><div class="service-card-top"><span class="service-index">03</span><span aria-hidden="true" class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="8" rx="2" width="8" x="3" y="3"></rect><rect height="8" rx="2" width="8" x="13" y="3"></rect><rect height="8" rx="2" width="8" x="3" y="13"></rect><path d="M17 13v8M13 17h8"></path></svg></span></div><div aria-hidden="true" class="service-visual service-system"><div class="system-bar"><i></i><span></span></div><div class="system-chart"><div class="chart-left"><span></span><span></span><span></span></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="system-footer"><span></span><span></span></div></div><h3>Sistemas sob medida</h3><p>Ferramentas para simplificar tarefas, organizar informações e dar mais autonomia à gestão do estabelecimento.</p><a class="text-link" data-service="Sistema personalizado" href="#contato">Tenho uma ideia <span aria-hidden="true">↗</span></a></article>
+</div>
+</div>
+</section>
+<!-- ----- FIM - SERVICOS ----- -->
+<!-- ----- INICIO - PROJETOS ----- -->
+<section aria-labelledby="projetos-titulo" class="section work-section" id="projetos">
+<div class="container"><div class="section-head"><div><span class="section-kicker">02 / NA PRÁTICA</span><h2 id="projetos-titulo">Ideias ganhando <span>forma digital.</span></h2></div><p>Conheça uma solução desenvolvida e o trabalho de personalização para diferentes marcas.</p></div>
+<div class="project-grid">
+<article class="project-card main-project"><div aria-hidden="true" class="project-art project-art-ms"><div class="project-phone"><div class="phone-speaker"></div><div class="phone-barbershop">MS<span>BARBEARIA</span></div><div class="phone-hero-title">Seu estilo,<br/>seu horário.</div><div class="phone-pill">AGENDAR AGORA ↗</div><div class="phone-bottom"><span></span><span></span><span></span></div></div><div class="project-glow"></div><span class="project-watermark">MS</span></div><div class="project-info"><div><div class="project-tag">SISTEMA DE AGENDAMENTO</div><h3>MS Barbearia</h3><p>Projeto de agendamentos com área do cliente e painel de administração.</p></div><a aria-label="Conversar sobre um sistema semelhante ao MS Barbearia" class="project-arrow" data-service="Sistema parecido com o MS Barbearia" href="#contato">↗</a></div></article>
+<article class="project-card secondary-project"><div aria-hidden="true" class="project-art project-art-bilhalva"><span class="project-kicker-art">IDENTIDADE PERSONALIZADA</span><div class="bilhalva-symbol">B</div><div class="bilhalva-name">BILHALVA<span>BARBEARIA</span></div><span class="project-watermark">B</span></div><div class="project-info"><div><div class="project-tag">PERSONALIZAÇÃO EM ANDAMENTO</div><h3>Barbearia Bilhalva</h3><p>Adaptação de identidade visual e experiência para uma barbearia.</p></div><a aria-label="Conversar sobre personalização de sistemas" class="project-arrow" data-service="Personalização de sistema" href="#contato">↗</a></div></article>
+</div>
+<p class="project-note">Pré-visualizações conceituais. As telas apresentadas aqui são ilustrativas.</p>
+</div>
+</section>
+<!-- ----- FIM - PROJETOS ----- -->
+<!-- ----- INICIO - BENEFICIOS ----- -->
+<section aria-labelledby="beneficios-titulo" class="section benefits-section"><div class="container benefits-grid"><div><span class="section-kicker">03 / NOSSO JEITO</span><h2 id="beneficios-titulo">Tecnologia boa é aquela que <span>facilita a vida.</span></h2><p>Não basta ter um sistema bonito. Ele precisa funcionar para quem administra e ser simples para quem utiliza.</p><a class="btn btn-outline" href="#contato">Vamos tirar sua ideia do papel <span aria-hidden="true">↗</span></a></div><div class="benefits-list"><div class="benefit"><span class="benefit-star">✳</span><div><h3>Simples de usar</h3><p>Interfaces claras, sem excesso de etapas ou complicações.</p></div><span class="benefit-num">01</span></div><div class="benefit"><span class="benefit-star">✳</span><div><h3>Feito para o celular</h3><p>Experiência responsiva para clientes e administradores.</p></div><span class="benefit-num">02</span></div><div class="benefit"><span class="benefit-star">✳</span><div><h3>A sua cara</h3><p>Visual e recursos adaptados à realidade da sua marca.</p></div><span class="benefit-num">03</span></div><div class="benefit"><span class="benefit-star">✳</span><div><h3>Pronto para evoluir</h3><p>Projetos pensados para acompanhar novas necessidades.</p></div><span class="benefit-num">04</span></div></div></div></section>
+<!-- ----- FIM - BENEFICIOS ----- -->
+<!-- ----- INICIO - PROCESSO ----- -->
+<section aria-labelledby="processo-titulo" class="section process-section" id="processo"><div class="container"><div class="section-head"><div><span class="section-kicker">04 / PASSO A PASSO</span><h2 id="processo-titulo">Do primeiro papo ao <span>projeto no ar.</span></h2></div><p>Um processo direto, com você participando das decisões mais importantes.</p></div><div class="process-grid"><article><span class="process-count">01 <span>✦</span></span><h3>A gente conversa</h3><p>Você conta o que precisa. Entendemos seu negócio, sua ideia e o que faz sentido construir.</p></article><article><span class="process-count">02 <span>✦</span></span><h3>A ideia ganha forma</h3><p>Definimos uma solução e desenvolvemos o projeto com foco em clareza e usabilidade.</p></article><article><span class="process-count">03 <span>✦</span></span><h3>Hora de lançar</h3><p>Alinhamos os últimos detalhes e a publicação, com possibilidades de ajustes e suporte.</p></article></div></div></section>
+<!-- ----- FIM - PROCESSO ----- -->
+<!-- ----- INICIO - FAQ ----- -->
+<section aria-labelledby="faq-titulo" class="section faq-section" id="perguntas"><div class="container faq-grid"><div><span class="section-kicker">05 / PERGUNTAS FREQUENTES</span><h2 id="faq-titulo">Ainda ficou alguma <span>dúvida?</span></h2><p>Se sua dúvida não estiver aqui, podemos conversar sobre o que você tem em mente.</p></div><div class="faq-list"><details><summary>Quanto custa criar um site ou sistema?<span aria-hidden="true" class="faq-plus">+</span></summary><p>O investimento varia de acordo com o tipo de projeto, páginas e funcionalidades. Entre em contato e conte sua ideia para receber uma proposta personalizada.</p></details><details><summary>O site funciona no celular?<span aria-hidden="true" class="faq-plus">+</span></summary><p>Sim. Nossos projetos são pensados para oferecer uma boa experiência em celulares, tablets e computadores.</p></details><details><summary>É possível adaptar um sistema à minha marca?<span aria-hidden="true" class="faq-plus">+</span></summary><p>Sim. Podemos conversar sobre ajustes de cores, identidade, conteúdo e funcionalidades, de acordo com a solução escolhida.</p></details><details><summary>Preciso entender de programação?<span aria-hidden="true" class="faq-plus">+</span></summary><p>Não. A ideia é criar ferramentas práticas de usar e orientar você sobre o necessário para colocá-las em funcionamento.</p></details><details><summary>Como funcionam hospedagem e manutenção?<span aria-hidden="true" class="faq-plus">+</span></summary><p>Os custos e serviços dependem do projeto. Hospedagem, domínio, suporte e manutenção são combinados na proposta, sem surpresas.</p></details></div></div></section>
+<!-- ----- FIM - FAQ ----- -->
+<!-- ----- INICIO - CONTATO ----- -->
+<section aria-labelledby="contato-titulo" class="section contact-section" id="contato"><div class="container"><div class="contact-panel"><div aria-hidden="true" class="contact-art"><span class="contact-big-g">G</span><span class="contact-asterisk">✳</span></div><div class="contact-copy"><span class="section-kicker">06 / VAMOS CONVERSAR</span><h2 id="contato-titulo">Seu próximo projeto começa <span>com uma conversa.</span></h2><p>Conte um pouco sobre sua ideia. A gente transforma isso em um plano simples para dar o próximo passo.</p><div class="contact-tip"><span>✦</span><span>Sem compromisso. Cada negócio tem uma história e uma necessidade.</span></div></div><form class="contact-form" id="lead-form" novalidate=""><div class="form-heading"><h3>Fale sobre sua ideia</h3><span>✳</span></div><div class="field"><label for="lead-name">Seu nome</label><input autocomplete="name" id="lead-name" maxlength="80" minlength="2" name="nome" placeholder="Como podemos te chamar?" required="" type="text"/></div><div class="field"><label for="lead-service">O que você procura?</label><select id="lead-service" name="servico" required=""><option disabled="" selected="" value="">Selecione uma opção</option><option>Site profissional</option><option>Sistema de agendamentos</option><option>Sistema personalizado</option><option>Personalização de sistema</option><option>Quero conversar sobre uma ideia</option></select></div><div class="field"><label for="lead-message">Fale um pouco do projeto</label><textarea id="lead-message" maxlength="1000" name="mensagem" placeholder="Conte o que você gostaria de criar..." rows="4"></textarea></div><button class="btn btn-primary btn-full" id="lead-submit" type="submit">Preparar minha mensagem <span aria-hidden="true">↗</span></button><p aria-live="polite" class="form-feedback" id="form-feedback" role="status"></p><span class="form-disclaimer">Não armazenamos suas informações neste site. A mensagem é preparada no seu dispositivo.</span></form></div></div></section>
+<!-- ----- FIM - CONTATO ----- -->
+</main>
+<!-- ----- INICIO - RODAPE ----- -->
+<footer class="site-footer"><div class="container"><div class="footer-main"><div><a aria-label="Giga Dev, voltar ao início" class="brand brand-footer" href="#inicio"><img alt="Giga Dev" class="brand-logo" height="68" src="logo-gigadev.png" width="152"/></a><p>Soluções digitais com identidade,<br/>simplicidade e propósito.</p></div><nav aria-label="Links do rodapé" class="footer-nav"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Como funciona</a><a href="#contato">Contato</a></nav><div class="footer-right"><span>Vamos criar algo legal?</span><a data-whatsapp-link="" href="https://wa.me/5551999409577" id="whatsapp-footer" rel="noopener noreferrer" target="_blank">WhatsApp: (51) 99940-9577 ↗</a><a hidden="" href="#" id="instagram-link" rel="noopener noreferrer" target="_blank">Instagram ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Giga Dev. Feito com cuidado.</span><span>Não-Me-Toque, RS • Brasil</span><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
+<!-- ----- FIM - RODAPE ----- -->
+<!-- ----- INICIO - CONTATO RAPIDO ----- -->
+<a aria-label="Conversar com a Giga Dev pelo WhatsApp" class="whatsapp-fab magnetic-btn" data-whatsapp-link="" href="https://wa.me/5551999409577" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M20.1 11.8a8.2 8.2 0 0 1-12.3 7.1L3 20l1.2-4.6A8.2 8.2 0 1 1 20.1 11.8Z"></path><path d="M8.1 8.8c.1 3 3.1 6.1 6.2 6.3.5 0 1.4-1 1.7-1.5l-2.1-1-1.1 1c-1.2-.6-2.3-1.8-2.8-3l.9-1.1-1.2-2c-.5.1-1.6.8-1.6 1.3Z"></path></svg>
+<span>Fale com a gente</span>
+</a>
+<!-- ----- FIM - CONTATO RAPIDO ----- -->
+<!-- ----- INICIO - BOTAO VOLTAR AO TOPO ----- -->
+<button aria-label="Voltar ao topo da página" class="back-to-top" title="Voltar ao topo" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m6 14 6-6 6 6"></path><path d="M12 8v12"></path></svg>
+</button>
+<!-- ----- FIM - BOTAO VOLTAR AO TOPO ----- -->
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script>
+// ----- INICIO - CONFIGURACOES GIGA DEV -----
+// Telefone: (51) 99940-9577. Código do Brasil (55) + DDD (51) + número.
+window.GIGADEV_CONFIG = {
+  whatsapp: "5551999409577",
+  email: "",
+  instagram: ""
+};
+// ----- FIM - CONFIGURACOES GIGA DEV -----
+
+// ----- INICIO - REFERENCIAS -----
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const config = window.GIGADEV_CONFIG || {};
+// ----- FIM - REFERENCIAS -----
+
+// ----- INICIO - NAVEGACAO MOBILE -----
+const menuToggle = $('.menu-toggle');
+const mainNav = $('.main-nav');
+function closeMenu() {
+  mainNav.classList.remove('is-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Abrir menu');
+  document.body.classList.remove('menu-open');
+}
+menuToggle.addEventListener('click', () => {
+  const isOpen = mainNav.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+  document.body.classList.toggle('menu-open', isOpen);
+});
+$$('.main-nav a, .header-cta').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+document.addEventListener('click', e => {
+  if (mainNav.classList.contains('is-open') && !mainNav.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+});
+// ----- FIM - NAVEGACAO MOBILE -----
+
+// ----- INICIO - CABECALHO, VOLTAR AO TOPO E SCROLL REVEAL -----
+const header = $('.site-header');
+const backToTop = $('.back-to-top');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const updateScrollUI = () => {
+  header.classList.toggle('is-scrolled', window.scrollY > 24);
+  backToTop.classList.toggle('is-visible', window.scrollY > 480);
+};
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+updateScrollUI();
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+});
+
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  const revealTargets = $$(
+    '.hero-copy > .eyebrow, .hero-copy > h1, .hero-copy > .hero-description, ' +
+    '.hero-copy > .hero-actions, .hero-copy > .hero-proof, .hero-visual, ' +
+    '.section-head, .service-card, .project-card, .benefit, ' +
+    '.process-grid article, .faq-list details, .contact-copy > *, ' +
+    '.contact-form, .footer-main > *'
+  );
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('revealed');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.1, rootMargin: '0px 0px -18px 0px' });
+  revealTargets.forEach((el) => {
+    const siblings = [...el.parentElement.children].filter(node => revealTargets.includes(node));
+    const order = siblings.indexOf(el);
+    el.style.setProperty('--reveal-delay', `${Math.min(order, 3) * 75}ms`);
+    el.classList.add('reveal');
+    revealObserver.observe(el);
+  });
+}
+$('#year').textContent = new Date().getFullYear();
+// ----- FIM - CABECALHO, VOLTAR AO TOPO E SCROLL REVEAL -----
+
+// ----- INICIO - EFEITOS DE CURSOR (SOMENTE DESKTOP) -----
+if (finePointer.matches && !reduceMotion.matches) {
+  // A luz acompanha o mouse sem interceptar cliques ou alterar o layout.
+  const spotlight = $('.cursor-spotlight');
+  let spotlightFrame = 0;
+  let pointerX = -999;
+  let pointerY = -999;
+  spotlight.classList.add('is-enabled');
+
+  // Cada botão se aproxima discretamente do cursor e retorna ao lugar original.
+  const magneticButtons = $$('.magnetic-btn');
+  const magnetOffsets = magneticButtons.map(() => ({ x: 0, y: 0 }));
+  const updateCursorEffects = () => {
+    spotlightFrame = 0;
+    spotlight.style.transform = `translate3d(${pointerX - 220}px, ${pointerY - 220}px, 0)`;
+    magneticButtons.forEach((button, index) => {
+      const rect = button.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2 - magnetOffsets[index].x;
+      const centerY = rect.top + rect.height / 2 - magnetOffsets[index].y;
+      const deltaX = pointerX - centerX;
+      const deltaY = pointerY - centerY;
+      const distance = Math.hypot(deltaX, deltaY);
+      const radius = Math.max(110, rect.width * .85);
+      const influence = distance < radius ? 1 - distance / radius : 0;
+      const x = Math.max(-15, Math.min(15, deltaX * .2 * influence));
+      const y = Math.max(-12, Math.min(12, deltaY * .2 * influence));
+      magnetOffsets[index].x = x;
+      magnetOffsets[index].y = y;
+      button.style.setProperty('--magnet-x', `${x.toFixed(2)}px`);
+      button.style.setProperty('--magnet-y', `${y.toFixed(2)}px`);
+    });
+  };
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    spotlight.classList.add('is-visible');
+    if (!spotlightFrame) spotlightFrame = requestAnimationFrame(updateCursorEffects);
+  }, { passive: true });
+  document.addEventListener('pointerout', event => {
+    if (event.relatedTarget) return;
+    spotlight.classList.remove('is-visible');
+    magneticButtons.forEach(button => {
+      button.style.setProperty('--magnet-x', '0px');
+      button.style.setProperty('--magnet-y', '0px');
+    });
+    magnetOffsets.forEach(offset => { offset.x = 0; offset.y = 0; });
+  });
+  window.addEventListener('blur', () => spotlight.classList.remove('is-visible'));
+
+  // Tilt suave somente nos 3 cartões de serviços, nunca nos links internos.
+  $$('.tilt-card').forEach(card => {
+    let frame = 0;
+    let rect;
+    let x = 0;
+    let y = 0;
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      rect = card.getBoundingClientRect();
+      card.classList.add('is-tilting');
+    });
+    card.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !rect) return;
+      x = (event.clientX - rect.left) / rect.width - .5;
+      y = (event.clientY - rect.top) / rect.height - .5;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        card.style.setProperty('--tilt-x', `${(-y * 8).toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${(x * 8).toFixed(2)}deg`);
+        card.style.setProperty('--shine-x', `${((x + .5) * 100).toFixed(1)}%`);
+        card.style.setProperty('--shine-y', `${((y + .5) * 100).toFixed(1)}%`);
+      });
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      rect = null;
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    });
+  });
+}
+// ----- FIM - EFEITOS DE CURSOR (SOMENTE DESKTOP) -----
+
+// ----- INICIO - CONFIGURACAO DE CONTATOS -----
+const whatsapp = String(config.whatsapp || '').replace(/\D/g, '');
+const email = String(config.email || '').trim();
+const instagram = String(config.instagram || '').trim();
+const validWhatsapp = /^55\d{10,11}$/.test(whatsapp);
+const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+const validInstagram = /^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?(?:\?.*)?$/.test(instagram);
+if (validWhatsapp) {
+  const directMessage = encodeURIComponent('Olá! Vim pelo site da Giga Dev e gostaria de conversar sobre um projeto.');
+  $$('[data-whatsapp-link]').forEach(link => { link.href = `https://wa.me/${whatsapp}?text=${directMessage}`; });
+}
+if (validInstagram) {
+  $('#instagram-link').href = instagram;
+  $('#instagram-link').hidden = false;
+}
+if (validWhatsapp) $('#lead-submit').innerHTML = 'Enviar pelo WhatsApp <span aria-hidden="true">↗</span>';
+else if (validEmail) $('#lead-submit').innerHTML = 'Enviar por e-mail <span aria-hidden="true">↗</span>';
+// ----- FIM - CONFIGURACAO DE CONTATOS -----
+
+// ----- INICIO - SERVICOS PRE-SELECIONADOS -----
+$$('[data-service]').forEach(link => link.addEventListener('click', () => {
+  const service = link.dataset.service;
+  const select = $('#lead-service');
+  const hasOption = [...select.options].some(option => option.value === service);
+  select.value = hasOption ? service : 'Quero conversar sobre uma ideia';
+  if (!hasOption) $('#lead-message').value = `Tenho interesse em: ${service}. `;
+}));
+// ----- FIM - SERVICOS PRE-SELECIONADOS -----
+
+// ----- INICIO - FORMULARIO -----
+const leadForm = $('#lead-form');
+const feedback = $('#form-feedback');
+const toast = $('#toast');
+function showToast(text) {
+  toast.textContent = text;
+  toast.classList.add('is-visible');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove('is-visible'), 4300);
+}
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const temp = document.createElement('textarea');
+  temp.value = text;
+  temp.style.position = 'fixed';
+  temp.style.opacity = '0';
+  document.body.appendChild(temp);
+  temp.select();
+  const success = document.execCommand('copy');
+  temp.remove();
+  return success;
+}
+leadForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  feedback.textContent = '';
+  const nameInput = $('#lead-name');
+  const serviceInput = $('#lead-service');
+  if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
+    feedback.textContent = 'Informe seu nome para continuar.';
+    nameInput.focus();
+    return;
+  }
+  if (!serviceInput.value) {
+    feedback.textContent = 'Selecione o tipo de projeto.';
+    serviceInput.focus();
+    return;
+  }
+  const name = nameInput.value.trim();
+  const service = serviceInput.value;
+  const detail = $('#lead-message').value.trim();
+  const message = `Olá! Meu nome é ${name}. Vim pelo site da Giga Dev e gostaria de conversar sobre ${service.toLowerCase()}.${detail ? `\n\nMinha ideia: ${detail}` : ''}`;
+  if (validWhatsapp) {
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    feedback.textContent = 'Seu WhatsApp será aberto com a mensagem preenchida. Confira e envie.';
+    return;
+  }
+  if (validEmail) {
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Orçamento Giga Dev - ${service}`)}&body=${encodeURIComponent(message)}`;
+    feedback.textContent = 'Seu aplicativo de e-mail será aberto com a mensagem preenchida.';
+    return;
+  }
+  try {
+    const copied = await copyText(message);
+    if (copied) {
+      feedback.textContent = 'Mensagem copiada. O canal de envio direto ainda não foi configurado.';
+      showToast('Mensagem copiada para a área de transferência.');
+    } else throw new Error('Falha na cópia');
+  } catch {
+    feedback.textContent = `Sua mensagem: ${message} — copie o texto para compartilhá-lo.`;
+  }
+});
+// ----- FIM - FORMULARIO -----
+
+
+// ----- INICIO - VIDEO LEVE COM POSTER INSTANTANEO -----
+(() => {
+  const fundo = document.querySelector('.giga-hero-video-bg');
+  const video = fundo?.querySelector('.giga-hero-video');
+  if (!fundo || !video) return;
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const slowConnection = ['slow-2g', '2g'].includes(connection?.effectiveType);
+  if (motion.matches || connection?.saveData || slowConnection) return;
+
+  let carregado = false;
+  let visivel = false;
+
+  const iniciar = () => {
+    if (!visivel || document.hidden || motion.matches) return;
+    if (!carregado) {
+      carregado = true;
+      video.src = 'assets/hero-bg.mp4';
+      video.load();
+    }
+    const promise = video.play();
+    if (promise?.catch) promise.catch(() => {
+      // Poster continua visivel quando o autoplay nao e permitido.
+    });
+  };
+
+  video.addEventListener('playing', () => {
+    const revelar = () => {
+      if (!document.hidden && visivel) fundo.classList.add('is-ready');
+    };
+    if (typeof video.requestVideoFrameCallback === 'function') {
+      video.requestVideoFrameCallback(revelar);
+    } else {
+      revelar();
+    }
+  });
+
+  video.addEventListener('error', () => {
+    fundo.classList.remove('is-ready');
+  });
+
+  const preparar = () => {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        visivel = entries[0]?.isIntersecting ?? false;
+        if (visivel) iniciar(); else video.pause();
+      }, { threshold: 0.05 });
+      observer.observe(fundo);
+    } else {
+      visivel = true;
+      iniciar();
+    }
+  };
+
+  // Espera o restante do site carregar antes de baixar o MP4.
+  if (document.readyState === 'complete') preparar();
+  else window.addEventListener('load', preparar, { once: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) video.pause();
+    else iniciar();
+  });
+  motion.addEventListener?.('change', () => {
+    if (motion.matches) {
+      video.pause();
+      fundo.classList.remove('is-ready');
+    } else iniciar();
+  });
+})();
+// ----- FIM - VIDEO LEVE COM POSTER INSTANTANEO -----
+</script>
+</body>
+</html>
