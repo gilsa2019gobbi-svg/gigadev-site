@@ -600,6 +600,32 @@ h1, h2, h3 { font-family: var(--display); }
 
 /* ----- FIM - ANIMACAO DE ENTRADA GIGA DEV ----- */
 
+/* ----- INICIO - VITRINE DE PROJETOS INTERATIVOS ----- */
+.giga-demo-grid{grid-template-columns:1fr 1fr}
+.giga-demo-card .project-art{height:323px;display:block;position:relative;padding:25px 28px;overflow:hidden}
+.giga-demo-card .project-art:hover{filter:brightness(1.08)}
+.giga-project-weather{background:radial-gradient(circle at 80% 29%,rgba(72,193,202,.36),transparent 45%),linear-gradient(135deg,#24445b,#132d43 55%,#102734);color:#efffff}
+.giga-project-football{background:radial-gradient(circle at 48% 47%,rgba(58,194,147,.24),transparent 59%),linear-gradient(135deg,#163b36,#102b31 60%,#11232c);color:#efffff}
+.giga-preview-top{font:700 11px var(--display);letter-spacing:1.6px;display:flex;align-items:center;gap:9px;position:relative;z-index:2}
+.giga-preview-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+.giga-preview-demo{margin-left:auto;border:1px solid rgba(180,255,241,.3);border-radius:15px;padding:6px 10px;font-size:9px;color:#a7eee2}
+.giga-weather-visual{width:min(390px,100%);margin:25px auto 0;border:1px solid rgba(170,242,245,.19);background:rgba(18,55,73,.64);border-radius:18px;padding:19px 20px;box-shadow:0 26px 75px rgba(0,10,25,.2)}
+.giga-weather-location{font:700 14px var(--display)}.giga-weather-location span{color:#8fb8c7;font:400 10px var(--body)}
+.giga-weather-condition{display:flex;align-items:center;gap:10px;margin:20px 0 22px}.giga-weather-sun{color:#f8d57e;font-size:54px;line-height:1}.giga-weather-degrees{font:700 57px var(--display);letter-spacing:-3px}.giga-weather-condition small{margin-left:auto;font-size:11px;color:#b4d3dd}
+.giga-weather-forecast{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center}.giga-weather-forecast span{font-size:10px;color:#bcdde1;padding:10px 4px;background:rgba(255,255,255,.045);border-radius:8px}.giga-weather-forecast b{display:block;font-size:20px;margin:5px 0}
+.giga-football-visual{width:min(390px,100%);margin:27px auto 0;border:1px solid rgba(151,228,196,.21);border-radius:18px;background:rgba(5,39,37,.48);padding:18px 23px 19px}
+.giga-football-label{color:#99ddc6;font:700 10px var(--display);letter-spacing:1.4px;text-align:center}
+.giga-clubline{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px;align-items:center;margin:21px 0 25px;text-align:center}.giga-clubline>div{display:grid;justify-items:center;gap:8px}
+.giga-club-symbol{display:grid;place-items:center;width:45px;height:45px;background:#214e49;border:1px solid rgba(173,250,224,.3);border-radius:50%;font:700 21px var(--display)}
+.giga-clubline small{font:700 9px var(--display);color:#a8cfc6}
+.giga-score-glow{font:700 clamp(27px,3vw,43px) var(--display);white-space:nowrap;text-shadow:0 0 34px rgba(59,224,200,.25)}
+.giga-score-glow span{color:#75aa9a}
+.giga-football-ranks{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:11px;color:#b1dfca}.giga-football-ranks strong{color:#75efd1}
+.project-open{display:inline-flex;margin-top:17px;color:var(--accent);font:700 12px var(--display);gap:8px}.project-open:hover{text-decoration:underline}
+.giga-demo-card .project-info{align-items:end}.giga-demo-card .project-info h3 a:hover{color:var(--accent)}
+@media(max-width:800px){.giga-demo-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.giga-demo-grid{grid-template-columns:1fr}.giga-demo-card .project-art{height:290px;padding:20px}.giga-weather-visual,.giga-football-visual{margin-top:17px}.giga-weather-condition{margin:13px 0 17px}.giga-weather-degrees{font-size:47px}.giga-weather-sun{font-size:45px}.giga-weather-condition small{font-size:9px}.giga-demo-card .project-info{gap:6px}}
+/* ----- FIM - VITRINE DE PROJETOS INTERATIVOS ----- */
 </style>
 </head>
 <body><!-- ----- INICIO - ANIMACAO DE ENTRADA GIGA DEV ----- -->
@@ -713,17 +739,47 @@ h1, h2, h3 { font-family: var(--display); }
 </div>
 </section>
 <!-- ----- FIM - SERVICOS ----- -->
-<!-- ----- INICIO - PROJETOS ----- -->
+<!-- ----- INICIO - PROJETOS INTERATIVOS GIGA DEV ----- -->
 <section aria-labelledby="projetos-titulo" class="section work-section" id="projetos">
-<div class="container"><div class="section-head"><div><span class="section-kicker">02 / NA PRÁTICA</span><h2 id="projetos-titulo">Ideias ganhando <span>forma digital.</span></h2></div><p>Conheça uma solução desenvolvida e o trabalho de personalização para diferentes marcas.</p></div>
-<div class="project-grid">
-<article class="project-card main-project"><div aria-hidden="true" class="project-art project-art-ms"><div class="project-phone"><div class="phone-speaker"></div><div class="phone-barbershop">MS<span>BARBEARIA</span></div><div class="phone-hero-title">Seu estilo,<br/>seu horário.</div><div class="phone-pill">AGENDAR AGORA ↗</div><div class="phone-bottom"><span></span><span></span><span></span></div></div><div class="project-glow"></div><span class="project-watermark">MS</span></div><div class="project-info"><div><div class="project-tag">SISTEMA DE AGENDAMENTO</div><h3>MS Barbearia</h3><p>Projeto de agendamentos com área do cliente e painel de administração.</p></div><a aria-label="Conversar sobre um sistema semelhante ao MS Barbearia" class="project-arrow" data-service="Sistema parecido com o MS Barbearia" href="#contato">↗</a></div></article>
-<article class="project-card secondary-project"><div aria-hidden="true" class="project-art project-art-bilhalva"><span class="project-kicker-art">IDENTIDADE PERSONALIZADA</span><div class="bilhalva-symbol">B</div><div class="bilhalva-name">BILHALVA<span>BARBEARIA</span></div><span class="project-watermark">B</span></div><div class="project-info"><div><div class="project-tag">PERSONALIZAÇÃO EM ANDAMENTO</div><h3>Barbearia Bilhalva</h3><p>Adaptação de identidade visual e experiência para uma barbearia.</p></div><a aria-label="Conversar sobre personalização de sistemas" class="project-arrow" data-service="Personalização de sistema" href="#contato">↗</a></div></article>
-</div>
-<p class="project-note">Pré-visualizações conceituais. As telas apresentadas aqui são ilustrativas.</p>
-</div>
+  <div class="container">
+    <div class="section-head">
+      <div><span class="section-kicker">02 / EXPERIMENTE NA PRÁTICA</span><h2 id="projetos-titulo">Ideias que você pode <span>explorar agora.</span></h2></div>
+      <p>Conheça aplicações interativas da Giga Dev. Clique e experimente como funcionam.</p>
+    </div>
+    <div class="project-grid giga-demo-grid">
+      <article class="project-card giga-demo-card">
+        <a class="project-art giga-project-weather" href="projetos/tempo/index.html" aria-label="Abrir o Giga Weather">
+          <div class="giga-preview-top"><span class="giga-preview-dot"></span> GIGA WEATHER <span class="giga-preview-demo">WEBAPP</span></div>
+          <div class="giga-weather-visual" aria-hidden="true">
+            <div class="giga-weather-location">⌖ Sua cidade <span>• previsão personalizada</span></div>
+            <div class="giga-weather-condition"><span class="giga-weather-sun">☀</span> <span class="giga-weather-degrees">24°</span><small>Sol entre nuvens</small></div>
+            <div class="giga-weather-forecast"><span>SEG <b>☀</b> 25°</span><span>TER <b>⛅</b> 23°</span><span>QUA <b>☂</b> 21°</span><span>QUI <b>☀</b> 26°</span></div>
+          </div>
+        </a>
+        <div class="project-info">
+          <div><div class="project-tag">WEBAPP • DADOS METEOROLÓGICOS</div><h3><a href="projetos/tempo/index.html">Giga Weather</a></h3><p>Busque sua cidade, consulte temperatura e previsão de cinco dias, salve favoritos e personalize a unidade.</p><a class="project-open" href="projetos/tempo/index.html">Experimentar webapp <span aria-hidden="true">↗</span></a></div>
+          <a aria-label="Abrir Giga Weather" class="project-arrow" href="projetos/tempo/index.html">↗</a>
+        </div>
+      </article>
+      <article class="project-card giga-demo-card">
+        <a class="project-art giga-project-football" href="projetos/bolao/index.html" aria-label="Abrir o Giga Bolão">
+          <div class="giga-preview-top"><span class="giga-preview-dot"></span> GIGA BOLÃO <span class="giga-preview-demo">DEMO</span></div>
+          <div class="giga-football-visual" aria-hidden="true">
+            <div class="giga-football-label">✦ PALPITES DA RODADA</div>
+            <div class="giga-clubline"><div><span class="giga-club-symbol">A</span><small>TIME A</small></div><div class="giga-score-glow">2 <span>:</span> 1</div><div><span class="giga-club-symbol">B</span><small>TIME B</small></div></div>
+            <div class="giga-football-ranks"><span>🏆 Placar exato</span><strong>+3 pontos</strong></div>
+          </div>
+        </a>
+        <div class="project-info">
+          <div><div class="project-tag">SIMULADOR • PALPITES DE FUTEBOL</div><h3><a href="projetos/bolao/index.html">Giga Bolão</a></h3><p>Cadastre participantes, dê palpites, registre resultados e acompanhe a classificação calculada automaticamente.</p><a class="project-open" href="projetos/bolao/index.html">Testar o bolão <span aria-hidden="true">↗</span></a></div>
+          <a aria-label="Abrir Giga Bolão" class="project-arrow" href="projetos/bolao/index.html">↗</a>
+        </div>
+      </article>
+    </div>
+    <p class="project-note">Prévias ilustrativas. No bolão, os dados são salvos somente neste navegador e os resultados são inseridos manualmente.</p>
+  </div>
 </section>
-<!-- ----- FIM - PROJETOS ----- -->
+<!-- ----- FIM - PROJETOS INTERATIVOS GIGA DEV ----- -->
 <!-- ----- INICIO - BENEFICIOS ----- -->
 <section aria-labelledby="beneficios-titulo" class="section benefits-section"><div class="container benefits-grid"><div><span class="section-kicker">03 / NOSSO JEITO</span><h2 id="beneficios-titulo">Tecnologia boa é aquela que <span>facilita a vida.</span></h2><p>Não basta ter um sistema bonito. Ele precisa funcionar para quem administra e ser simples para quem utiliza.</p><a class="btn btn-outline" href="#contato">Vamos tirar sua ideia do papel <span aria-hidden="true">↗</span></a></div><div class="benefits-list"><div class="benefit"><span class="benefit-star">✳</span><div><h3>Simples de usar</h3><p>Interfaces claras, sem excesso de etapas ou complicações.</p></div><span class="benefit-num">01</span></div><div class="benefit"><span class="benefit-star">✳</span><div><h3>Feito para o celular</h3><p>Experiência responsiva para clientes e administradores.</p></div><span class="benefit-num">02</span></div><div class="benefit"><span class="benefit-star">✳</span><div><h3>A sua cara</h3><p>Visual e recursos adaptados à realidade da sua marca.</p></div><span class="benefit-num">03</span></div><div class="benefit"><span class="benefit-star">✳</span><div><h3>Pronto para evoluir</h3><p>Projetos pensados para acompanhar novas necessidades.</p></div><span class="benefit-num">04</span></div></div></div></section>
 <!-- ----- FIM - BENEFICIOS ----- -->
