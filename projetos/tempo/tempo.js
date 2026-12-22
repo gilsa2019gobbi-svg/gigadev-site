@@ -87,7 +87,16 @@
     if (!sky) return;
     const key = period + '-' + condition;
     const id = skyPhotoIds[key];
-    if (!id || key === activePhotoKey || key === pendingPhotoKey) return;
+    if (!id) return;
+    // Se houve troca de condição enquanto outra foto carregava, cancelar a antiga.
+    if (key === activePhotoKey) {
+      if (pendingPhotoKey && pendingPhotoKey !== key) {
+        ++photoRequestId;
+        pendingPhotoKey = '';
+      }
+      return;
+    }
+    if (key === pendingPhotoKey) return;
     const requestId = ++photoRequestId;
     pendingPhotoKey = key;
     // Dimensionamento responsivo e CDN; evita baixar os 14 cenários.
@@ -116,6 +125,8 @@
       photoLayers.forEach(layer => layer.classList.remove('sky-photo-visible'));
       sky.classList.remove('has-sky-photo');
       visibleLayerIndex = -1;
+      if (skyCaption) skyCaption.textContent =
+        'Céu ilustrativo conforme o clima estimado. A fotografia não carregou nesta conexão.';
       // Fallback automático: mantém o céu construído com CSS.
     };
     preload.src = photoUrl;
