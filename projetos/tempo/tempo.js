@@ -23,6 +23,33 @@
     return ['🌥️','Condições variáveis'];
   };
   const notify=(text,err=false)=>{msg.textContent=text;msg.classList.toggle('error',err)};
+  // ----- INICIO - CÉU ILUSTRATIVO BASEADO NO CLIMA -----
+  const sky = $('#sky-scene'), skyCaption = $('#sky-caption');
+  function skyCondition(code) {
+    if ([95,96,99].includes(code)) return 'storm';
+    if ([45,48].includes(code)) return 'fog';
+    if ([71,73,75,77,85,86].includes(code)) return 'snow';
+    if ([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)) return 'rain';
+    if (code === 3) return 'overcast';
+    if (code === 1 || code === 2) return 'partly';
+    return 'clear';
+  }
+  function setSky(now) {
+    if (!sky) return;
+    const code = Number(now.weather_code);
+    const condition = skyCondition(code);
+    sky.dataset.period = now.is_day === 1 ? 'day' : 'night';
+    sky.dataset.weather = condition;
+    const cover = Number(now.cloud_cover);
+    const coverage = Number.isFinite(cover) ? cover : ({clear:7, partly:35, overcast:90, rain:95, storm:100, fog:85, snow:90}[condition] || 20);
+    const clouds = Math.max(.06,Math.min(.9,.10 + coverage / 125));
+    sky.style.setProperty('--sky-cloud-opacity',clouds.toFixed(2));
+    const measuredAt = typeof now.time === 'string' ? now.time.slice(11,16) : '';
+    skyCaption.textContent = 'Céu ilustrativo conforme as condições meteorológicas estimadas' +
+      (measuredAt ? ' às ' + measuredAt + ' (horário local da cidade)' : '') +
+      '. Não é uma fotografia ou câmera ao vivo.';
+  }
+  // ----- FIM - CÉU ILUSTRATIVO BASEADO NO CLIMA -----
   const label=c=>[c.name,c.admin1,c.country].filter(Boolean).join(', ');
   async function json(url) { const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('Serviço indisponível ('+r.status+')');return r.json(); }
   async function findCity(name){
@@ -39,14 +66,21 @@
     favButton.textContent=city && favorites.some(c=>c.latitude===city.latitude&&c.longitude===city.longitude)?'★ Favorita':'☆ Favoritar';
   }
   async function load(c){
+    const changedCity = !city || city.latitude !== c.latitude || city.longitude !== c.longitude;
     const req=++serial;city=c;input.value=c.name;renderFavorites();
+    if (changedCity && sky) {
+      sky.dataset.weather = 'idle';
+      sky.dataset.period = 'idle';
+      skyCaption.textContent = 'Consultando as condições da cidade para atualizar o céu ilustrativo...';
+    }
     notify('Consultando '+label(c)+'...');
     try {
-      const params=new URLSearchParams({latitude:String(c.latitude),longitude:String(c.longitude),current:'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',timezone:'auto',forecast_days:'5',temperature_unit:unit.value});
+      const params=new URLSearchParams({latitude:String(c.latitude),longitude:String(c.longitude),current:'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day,cloud_cover',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',timezone:'auto',forecast_days:'5',temperature_unit:unit.value});
       const data=await json('https://api.open-meteo.com/v1/forecast?'+params);
       if(req!==serial)return;
       if(!data.current||!data.daily?.time?.length)throw Error('Previsão não disponível');
       const now=data.current, daily=data.daily, [symbol,desc]=description(now.weather_code,now.is_day===1);
+      setSky(now);
       const place=$('#location');place.textContent=c.name;
       const small=document.createElement('small');small.textContent=[c.admin1,c.country].filter(Boolean).join(' · ');place.append(small);
       $('#temperature').textContent=format(now.temperature_2m,'°');
@@ -92,6 +126,11 @@
       if(req===serial)load({name:'Minha localização',latitude:lat,longitude:lon,admin1:'Coordenadas aproximadas'});
     },()=>notify('Não foi possível obter localização. Pesquise uma cidade.',true),{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
   });
+  // Atualização moderada: não faz requisições enquanto a aba estiver oculta.
+  const REFRESH_MS = 15 * 60 * 1000;
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && city) load(city);
+  }, REFRESH_MS);
   renderFavorites();
   const start=++serial;
   findCity('Não-Me-Toque').then(c=>{if(start===serial)load(c)}).catch(()=>{if(start===serial)notify('Pesquise uma cidade para consultar a previsão.',true)});
