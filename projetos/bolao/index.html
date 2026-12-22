@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1724"><meta name="description" content="Giga Bolão: protótipo de palpites de futebol com classificação por pontos.">
+<title>Giga Bolão | Demonstração Giga Dev</title>
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css"><script src="bolao.js" defer></script>
+</head>
+<body>
+<div class="pool-bg" aria-hidden="true"></div>
+<header class="wrap topbar">
+<a href="../../index.html#projetos" aria-label="Voltar à Giga Dev"><img src="../../logo-gigadev.png" width="131" height="60" alt="Giga Dev"></a>
+<a href="../../index.html#projetos" class="backlink"><span aria-hidden="true">←</span> Voltar aos projetos</a>
+</header>
+<main class="wrap main">
+<span class="pill">⚽ Simulador de palpites • versão demonstrativa</span>
+<h1 class="title">Seu palpite. <em>Seu jogo.</em></h1>
+<p class="lede">Crie participantes, dê seus palpites e veja a classificação mudar quando você informar os placares finais. Um protótipo interativo da Giga Dev.</p>
+<div class="pool-banner"><span aria-hidden="true">ℹ</span><span><strong>Ambiente de demonstração.</strong> Os confrontos iniciais são fictícios e não representam partidas agendadas. Este protótipo não usa apostas nem dinheiro; participantes, palpites e resultados ficam salvos apenas neste navegador, sem compartilhamento entre dispositivos.</span></div>
+<div class="pool-layout">
+<div class="pool-stack">
+<section class="panel" aria-labelledby="user-title">
+<div class="pool-main-header"><h2 id="user-title">Quem está palpitando?</h2><span class="tag">Seu espaço</span></div>
+<div class="controls" style="margin-top:17px"><label class="visually-hidden" for="player-select">Participante atual</label><select id="player-select" class="field" style="flex:1" aria-label="Selecionar participante"></select></div>
+<form id="player-form" class="form-line" style="margin-top:10px"><label class="visually-hidden" for="player-name">Nome do participante</label><input class="field" id="player-name" maxlength="30" minlength="2" placeholder="Nome do novo participante" required><button class="btn secondary" type="submit">+ Adicionar</button></form>
+<p id="pool-message" class="status" role="status" aria-live="polite" style="margin:12px 0 0">Escolha o participante e registre seus palpites.</p>
+</section>
+<section class="panel" aria-labelledby="matches-title"><div class="pool-main-header"><h2 id="matches-title">Palpites da rodada</h2><span class="tag" id="match-count">3 partidas</span></div><p class="smallprint">Cada palpite vale 3 pontos por placar exato ou 1 por acertar o vencedor/empate. Uma partida vale 0 se o resultado não for previsto. Você pode editar os palpites e resultados para testar.</p><div id="matches"></div></section>
+</div>
+<aside class="pool-stack">
+<section class="panel" aria-labelledby="rank-title"><h2 id="rank-title">🏆 Classificação</h2><p class="smallprint">Pontuação calculada usando apenas partidas com resultado informado.</p><div class="table-wrap"><table><thead><tr><th>Pos.</th><th>Participante</th><th>Exatos</th><th>Pontos</th></tr></thead><tbody id="ranking"></tbody></table></div></section>
+<section class="panel" aria-labelledby="new-game-title"><h2 id="new-game-title">+ Criar confronto</h2><p class="smallprint">Adicione qualquer jogo para testar com os participantes cadastrados.</p><form id="match-form" class="stack"><div><label class="pool-form-label" for="home-name">Time da casa</label><input class="field" id="home-name" required maxlength="32" placeholder="Ex.: Internacional" style="width:100%"></div><div><label class="pool-form-label" for="away-name">Time visitante</label><input class="field" id="away-name" required maxlength="32" placeholder="Ex.: Grêmio" style="width:100%"></div><button class="btn" type="submit">Criar jogo</button></form></section>
+<section class="panel"><h2>Como funciona?</h2><p class="smallprint">1. Adicione amigos no mesmo navegador. 2. Selecione o nome de cada um e salve palpites. 3. Informe os resultados finais manualmente para atualizar a classificação.</p><button class="btn ghost small" type="button" id="reset-demo">Reiniciar demonstração</button></section>
+</aside>
+</div>
+<p class="smallprint" style="margin-top:22px">Para transformar esse protótipo em um bolão de verdade com acesso simultâneo, precisamos de login, banco de dados, rodadas reais e atualização confiável dos resultados.</p>
+</main>
+<footer class="footer"><div class="wrap"><span>© Giga Dev • Demonstração de sistema de palpites</span><a href="../../index.html#projetos">Conhecer outros projetos ↗</a></div></footer>
+</body>
+</html>
