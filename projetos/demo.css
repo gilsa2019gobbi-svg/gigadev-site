@@ -103,3 +103,57 @@ body.weather-app .metric {background:rgba(8,27,39,.72);}
 }
 @media(prefers-reduced-motion:reduce) {.sky-cloud,.sky-rain{animation:none!important}.sky-live,.sky-orb,.sky-stars,.sky-glow{transition:none!important}}
 /* ----- FIM - CÉU DINÂMICO GIGA WEATHER ----- */
+
+/* ----- INICIO - CÉU DENTRO DO CARD DE TEMPERATURA ----- */
+body.weather-app { background:#0b1724; }
+body.weather-app .weather-current {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#183344;
+  border-color:rgba(175,220,235,.27);
+  box-shadow:0 16px 58px rgba(0,0,0,.22);
+}
+body.weather-app .weather-current .sky-live {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  overflow:hidden;
+  pointer-events:none;
+}
+body.weather-app .weather-current .sky-live::after {
+  background:
+    linear-gradient(90deg,rgba(6,20,34,.67) 0%,rgba(7,22,35,.46) 52%,rgba(8,21,32,.18) 100%),
+    linear-gradient(0deg,rgba(7,19,30,.58),transparent 47%,rgba(7,20,32,.15));
+}
+body.weather-app .weather-current > :not(.sky-live) {
+  position:relative;
+  z-index:2;
+  text-shadow:0 1px 14px rgba(0,12,24,.24);
+}
+body.weather-app .weather-current::after { z-index:1; }
+body.weather-app .weather-current .sky-caption {
+  color:#e1eff3;
+  text-shadow:0 1px 7px rgba(5,14,24,.65);
+}
+body.weather-app .weather-current .sky-orb { right:13%;top:13%; }
+body.weather-app .weather-current .sky-cloud {
+  min-width:220px;
+  min-height:150px;
+  width:73%;
+  height:80%;
+  filter:blur(16px);
+}
+body.weather-app .weather-current .sky-cloud-1 { top:13%;left:-16%; }
+body.weather-app .weather-current .sky-cloud-2 { top:29%;right:-22%; }
+body.weather-app .weather-current .sky-cloud-3 { top:50%;left:28%; }
+@media(max-width:600px) {
+  body.weather-app .weather-current .sky-live::after {
+    background:linear-gradient(90deg,rgba(7,18,31,.74),rgba(7,20,32,.32)),
+               linear-gradient(0deg,rgba(6,18,28,.59),transparent 60%);
+  }
+  body.weather-app .weather-current .sky-orb { right:5%;top:11%; }
+}
+/* ----- FIM - CÉU DENTRO DO CARD DE TEMPERATURA ----- */
+
