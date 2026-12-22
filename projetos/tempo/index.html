@@ -12,17 +12,7 @@
 <link rel="stylesheet" href="../demo.css"><script src="tempo.js" defer></script>
 </head>
 <body class="weather-app">
-<!-- ----- INICIO - CÉU DINÂMICO GIGA WEATHER ----- -->
-<div class="sky-live" id="sky-scene" data-period="idle" data-weather="idle" aria-hidden="true">
-  <div class="sky-glow"></div>
-  <div class="sky-stars"></div>
-  <div class="sky-orb"></div>
-  <div class="sky-cloud sky-cloud-1"></div>
-  <div class="sky-cloud sky-cloud-2"></div>
-  <div class="sky-cloud sky-cloud-3"></div>
-  <div class="sky-rain"></div>
-</div>
-<!-- ----- FIM - CÉU DINÂMICO GIGA WEATHER ----- -->
+
 <header class="wrap topbar">
 <a href="../../index.html#projetos" aria-label="Voltar à Giga Dev"><img src="../../logo-gigadev.png" width="131" height="60" alt="Giga Dev"></a>
 <a href="../../index.html#projetos" class="backlink"><span aria-hidden="true">←</span> Voltar aos projetos</a>
@@ -43,6 +33,17 @@
 <p id="message" class="status" role="status" aria-live="polite">Buscando a previsão da cidade...</p>
 <section class="weather-columns" aria-label="Condições atuais">
 <div class="panel weather-current">
+<!-- ----- INICIO - CÉU DINÂMICO GIGA WEATHER ----- -->
+<div class="sky-live" id="sky-scene" data-period="idle" data-weather="idle" aria-hidden="true">
+  <div class="sky-glow"></div>
+  <div class="sky-stars"></div>
+  <div class="sky-orb"></div>
+  <div class="sky-cloud sky-cloud-1"></div>
+  <div class="sky-cloud sky-cloud-2"></div>
+  <div class="sky-cloud sky-cloud-3"></div>
+  <div class="sky-rain"></div>
+</div>
+<!-- ----- FIM - CÉU DINÂMICO GIGA WEATHER ----- -->
 <span class="tag">AGORA NA SUA REGIÃO</span>
 <div class="weather-city" id="location">Não-Me-Toque <small>Aguardando dados da previsão</small></div>
 <div class="bigtemp" id="temperature">--°</div>
