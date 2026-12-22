@@ -156,4 +156,67 @@ body.weather-app .weather-current .sky-cloud-3 { top:50%;left:28%; }
   body.weather-app .weather-current .sky-orb { right:5%;top:11%; }
 }
 /* ----- FIM - CÉU DENTRO DO CARD DE TEMPERATURA ----- */
+/* ----- INICIO - FOTO ULTRARREALISTA DO CÉU NO CARD ----- */
+body.weather-app .weather-current {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 440px;
+  background: #122c3c;
+}
+body.weather-app .weather-current .sky-live .sky-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+  z-index: 0;
+  opacity: 0;
+  filter: saturate(1.07) contrast(1.06);
+  transition: opacity .8s ease;
+  pointer-events: none;
+}
+body.weather-app .weather-current .sky-live .sky-photo.sky-photo-visible {
+  opacity: 1;
+}
+body.weather-app .weather-current .sky-live.has-sky-photo .sky-orb,
+body.weather-app .weather-current .sky-live.has-sky-photo .sky-stars,
+body.weather-app .weather-current .sky-live.has-sky-photo .sky-glow,
+body.weather-app .weather-current .sky-live.has-sky-photo .sky-cloud,
+body.weather-app .weather-current .sky-live.has-sky-photo .sky-rain {
+  display: none;
+}
+body.weather-app .weather-current::after {
+  display: none;
+}
+body.weather-app .weather-current .sky-live::after {
+  z-index: 6;
+  background:
+    linear-gradient(90deg,rgba(4,15,27,.72) 0%,rgba(6,17,29,.46) 48%,rgba(4,15,27,.10) 100%),
+    linear-gradient(0deg,rgba(6,17,29,.42),transparent 55%);
+}
+body.weather-app .weather-current .bigtemp,
+body.weather-app .weather-current .weather-city,
+body.weather-app .weather-current .conditions {
+  text-shadow: 0 3px 18px rgba(0,9,20,.54);
+}
+body.weather-app .weather-current .sky-caption {
+  color: #e4eff4;
+  text-shadow: 0 1px 9px rgba(0,9,20,.8);
+  font-size: 11px;
+}
+@media(max-width:600px) {
+  body.weather-app .weather-current { min-height: 360px; }
+  body.weather-app .weather-current .sky-live::after {
+    background:
+      linear-gradient(90deg,rgba(4,15,27,.80) 0%,rgba(6,17,29,.49) 62%,rgba(5,16,29,.22) 100%),
+      linear-gradient(0deg,rgba(4,16,28,.46),transparent 65%);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.weather-app .weather-current .sky-live .sky-photo { transition: none; }
+}
+/* ----- FIM - FOTO ULTRARREALISTA DO CÉU NO CARD ----- */
+
 
