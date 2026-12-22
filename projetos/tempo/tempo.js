@@ -89,13 +89,7 @@
     navigator.geolocation.getCurrentPosition(async position=>{
       const req=++serial;
       const lat=position.coords.latitude,lon=position.coords.longitude;
-      try{
-        const data=await json('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name:'Não-Me-Toque',count:'1',language:'pt'}));
-        // Geolocalização é usada diretamente para a previsão; sem inferir nome de cidade.
-        if(req===serial)load({name:'Minha localização',latitude:lat,longitude:lon,admin1:'Coordenadas aproximadas'});
-      }catch{
-        if(req===serial)load({name:'Minha localização',latitude:lat,longitude:lon,admin1:'Coordenadas aproximadas'});
-      }
+      if(req===serial)load({name:'Minha localização',latitude:lat,longitude:lon,admin1:'Coordenadas aproximadas'});
     },()=>notify('Não foi possível obter localização. Pesquise uma cidade.',true),{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
   });
   renderFavorites();
