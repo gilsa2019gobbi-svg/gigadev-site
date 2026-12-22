@@ -45,11 +45,82 @@
     const clouds = Math.max(.06,Math.min(.9,.10 + coverage / 125));
     sky.style.setProperty('--sky-cloud-opacity',clouds.toFixed(2));
     const measuredAt = typeof now.time === 'string' ? now.time.slice(11,16) : '';
-    skyCaption.textContent = 'Céu ilustrativo conforme as condições meteorológicas estimadas' +
+    loadSkyPhoto(sky.dataset.period, condition);
+    skyCaption.textContent = 'Fotografia ilustrativa do céu (Unsplash), escolhida conforme as condições estimadas' +
       (measuredAt ? ' às ' + measuredAt + ' (horário local da cidade)' : '') +
-      '. Não é uma fotografia ou câmera ao vivo.';
+      '. Não é uma imagem ao vivo desta cidade.';
   }
   // ----- FIM - CÉU ILUSTRATIVO BASEADO NO CLIMA -----
+  // ----- INICIO - FOTOS REAIS DE CÉU (UNSPLASH) -----
+  // Fotos de banco de imagens, NÃO fotografias ao vivo da cidade.
+  // Fonte: https://unsplash.com/license
+  // Apenas um cenário é carregado por vez; URLs externas otimizadas.
+  const skyPhotoIds = Object.freeze({
+    'day-clear': 'photo-1593012370132-c4390ff79e92',
+    'day-partly': 'photo-1594809766683-0bae7390b256',
+    'day-overcast': 'photo-1593657527943-f588fe08ef88',
+    'day-rain': 'photo-1649843787933-a4e0d5313391',
+    'day-storm': 'photo-1771250851107-716ec77b7bc4',
+    'day-fog': 'photo-1670450953151-1ceef5b21ada',
+    'day-snow': 'photo-1542609715982-16f4e1e2cfc0',
+    'night-clear': 'photo-1520034475321-cbe63696469a',
+    'night-partly': 'photo-1536096736400-07fc9cc777df',
+    'night-overcast': 'photo-1744581047819-5e9ffb731b4c',
+    'night-rain': 'photo-1598548037323-811a06d2b987',
+    'night-storm': 'photo-1719084462729-4e536849b644',
+    'night-fog': 'photo-1729614499321-d620f966ce7b',
+    'night-snow': 'photo-1772993946546-6e14239595c8'
+  });
+  const photoLayers = [document.createElement('img'), document.createElement('img')];
+  photoLayers.forEach(layer => {
+    layer.className = 'sky-photo';
+    layer.alt = '';
+    layer.decoding = 'async';
+    layer.setAttribute('aria-hidden', 'true');
+    sky?.prepend(layer);
+  });
+  let photoRequestId = 0;
+  let visibleLayerIndex = -1;
+  let activePhotoKey = '';
+  let pendingPhotoKey = '';
+  function loadSkyPhoto(period, condition) {
+    if (!sky) return;
+    const key = period + '-' + condition;
+    const id = skyPhotoIds[key];
+    if (!id || key === activePhotoKey || key === pendingPhotoKey) return;
+    const requestId = ++photoRequestId;
+    pendingPhotoKey = key;
+    // Dimensionamento responsivo e CDN; evita baixar os 14 cenários.
+    const width = window.matchMedia('(max-width: 600px)').matches ? 960 : 1440;
+    const photoUrl = 'https://images.unsplash.com/' + id +
+      '?auto=format&fit=crop&w=' + width + '&q=76';
+    const preload = new Image();
+    preload.decoding = 'async';
+    preload.onload = () => {
+      if (requestId !== photoRequestId) return;
+      const next = visibleLayerIndex === 0 ? 1 : 0;
+      const target = photoLayers[next];
+      const previous = visibleLayerIndex >= 0 ? photoLayers[visibleLayerIndex] : null;
+      target.src = photoUrl;
+      target.classList.add('sky-photo-visible');
+      sky.classList.add('has-sky-photo');
+      if (previous) previous.classList.remove('sky-photo-visible');
+      visibleLayerIndex = next;
+      activePhotoKey = key;
+      pendingPhotoKey = '';
+    };
+    preload.onerror = () => {
+      if (requestId !== photoRequestId) return;
+      pendingPhotoKey = '';
+      activePhotoKey = '';
+      photoLayers.forEach(layer => layer.classList.remove('sky-photo-visible'));
+      sky.classList.remove('has-sky-photo');
+      visibleLayerIndex = -1;
+      // Fallback automático: mantém o céu construído com CSS.
+    };
+    preload.src = photoUrl;
+  }
+  // ----- FIM - FOTOS REAIS DE CÉU (UNSPLASH) -----
   const label=c=>[c.name,c.admin1,c.country].filter(Boolean).join(', ');
   async function json(url) { const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('Serviço indisponível ('+r.status+')');return r.json(); }
   async function findCity(name){
