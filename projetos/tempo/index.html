@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1724">
+<meta name="description" content="Giga Weather: consulte a previsão do tempo na sua cidade em uma experiência personalizada.">
+<title>Giga Weather | Demonstração Giga Dev</title>
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css"><script src="tempo.js" defer></script>
+</head>
+<body>
+<div class="weather-bg" aria-hidden="true"></div>
+<header class="wrap topbar">
+<a href="../../index.html#projetos" aria-label="Voltar à Giga Dev"><img src="../../logo-gigadev.png" width="131" height="60" alt="Giga Dev"></a>
+<a href="../../index.html#projetos" class="backlink"><span aria-hidden="true">←</span> Voltar aos projetos</a>
+</header>
+<main class="wrap main">
+<span class="pill">✳ Webapp demonstrativo • clima atualizado</span>
+<h1 class="title">O tempo da sua cidade, <em>do seu jeito.</em></h1>
+<p class="lede">Pesquise uma cidade, confira a previsão e salve suas favoritas. Um exemplo de como a Giga Dev transforma informação em experiência.</p>
+<form id="city-form" class="controls weather-controls" autocomplete="off">
+<label class="visually-hidden" for="city-input">Cidade</label>
+<input class="field" id="city-input" name="cidade" placeholder="Ex.: Não-Me-Toque, Passo Fundo, Porto Alegre" maxlength="90" required value="Não-Me-Toque">
+<button class="btn" type="submit">⌕ Buscar cidade</button>
+<button class="btn secondary" id="favorite-btn" type="button" title="Salvar cidade favorita">☆ Favoritar</button>
+<label class="visually-hidden" for="unit">Unidade de temperatura</label>
+<select id="unit" class="field" aria-label="Unidade de temperatura"><option value="celsius">°C</option><option value="fahrenheit">°F</option></select>
+<button class="btn ghost" id="my-location" type="button" title="Usar minha localização">⌖ Minha localização</button>
+</form>
+<p id="message" class="status" role="status" aria-live="polite">Buscando a previsão da cidade...</p>
+<section class="weather-columns" aria-label="Condições atuais">
+<div class="panel weather-current">
+<span class="tag">AGORA NA SUA REGIÃO</span>
+<div class="weather-city" id="location">Não-Me-Toque <small>Aguardando dados da previsão</small></div>
+<div class="bigtemp" id="temperature">--°</div>
+<div class="conditions"><span id="current-icon" class="condition-emoji" aria-hidden="true">☀️</span><span id="condition">Consulte o clima</span></div>
+</div>
+<div class="weather-side">
+<div class="metric"><span class="metric-label">Sensação térmica</span><strong id="feels" class="metric-number">--°</strong></div>
+<div class="metric"><span class="metric-label">Umidade</span><strong id="humidity" class="metric-number">--%</strong></div>
+<div class="metric"><span class="metric-label">Vento</span><strong id="wind" class="metric-number">--</strong></div>
+<div class="metric"><span class="metric-label">Chuva hoje</span><strong id="rain" class="metric-number">--%</strong></div>
+</div>
+</section>
+<section class="forecast" aria-labelledby="forecast-title"><h2 id="forecast-title" class="sectionlabel" style="margin-top:36px">Próximos cinco dias</h2><div id="days" class="days"><div class="blank" style="grid-column:1/-1">Buscando previsão...</div></div></section>
+<section class="panel" style="margin-top:26px" aria-labelledby="favorites-title"><h2 id="favorites-title">Suas cidades favoritas</h2><div id="favorites" class="favs"><span class="smallprint">Nenhuma cidade salva ainda.</span></div><p class="smallprint">Preferências salvas somente neste navegador. A localização só será usada se você permitir.</p></section>
+<p class="smallprint" style="margin-top:22px">Dados meteorológicos: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style="color:var(--aqua)">Open-Meteo</a>. Previsões são estimativas e podem mudar. Protótipo da Giga Dev para avaliação.</p>
+</main>
+<footer class="footer"><div class="wrap"><span>© Giga Dev • Demonstração de webapp de clima</span><a href="../../index.html#projetos">Conhecer outros projetos ↗</a></div></footer>
+</body>
+</html>
