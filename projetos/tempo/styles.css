@@ -220,3 +220,7 @@ body.weather-app .weather-current .sky-caption {
 /* ----- FIM - FOTO ULTRARREALISTA DO CÉU NO CARD ----- */
 
 
+
+/* ----- INICIO - AJUSTE DO CARD: OCULTAR TEXTO DE APOIO ----- */
+body.weather-app .weather-current .sky-caption { display: none; }
+/* ----- FIM - AJUSTE DO CARD ----- */
